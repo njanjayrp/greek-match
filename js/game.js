@@ -1140,7 +1140,7 @@ function showConjQuestion() {
     document.getElementById("conj-progress").textContent = (conjIndex + 1) + " / " + conjRound.length;
     document.getElementById("conj-prompt").innerHTML =
         `<span class="verb">${q.lemma} <span class="verb-en">(${q.english})</span></span>` +
-        `<span class="target">${TENSE_LABELS[q.tense]} — ${PERSON_LABELS[q.person]}</span>`;
+        `<span class="target">${q.target || TENSE_LABELS[q.tense] + " — " + PERSON_LABELS[q.person]}</span>`;
     input.value = "";
     input.disabled = false;
     input.lang = "el";
@@ -1182,7 +1182,8 @@ function appendConjHistory(result, q, typed) {
     const mark = document.createElement("span");
     mark.className = "mark"; mark.textContent = result === "correct" ? "✓" : "✗";
     const word = document.createElement("span");
-    word.className = "word"; word.textContent = `${q.answer}  (${q.lemma}, ${q.tense} ${PERSON_LABELS[q.person].split(' ')[0]})`;
+    const asked = q.target ? q.sub : q.tense + " " + PERSON_LABELS[q.person].split(' ')[0];
+    word.className = "word"; word.textContent = `${q.answer}  (${q.lemma}, ${asked})`;
     li.appendChild(mark); li.appendChild(word);
     if (result !== "correct" && typed) {
         const t = document.createElement("span");

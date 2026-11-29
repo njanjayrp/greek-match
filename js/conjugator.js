@@ -217,6 +217,28 @@ function forms(entry) {
     return build(entry);
 }
 
-return { forms, isVerb: e => !!forms(e), accentFromEnd, syllables };
+// μη → μην (and δε → δεν) before a vowel and before κ π τ ξ ψ γκ μπ ντ τσ τζ —
+// the same rule as τη → την.
+function withNot(particle, form) {
+    const w = unaccent(form);
+    const n = /^[αεηιουωκπτξψ]/.test(w) || /^(γκ|μπ|ντ)/.test(w);
+    return particle + (n ? "ν " : " ") + form;
+}
+
+// The four things the imperative drill asks of a verb: the two commands written
+// in conjugations.js, and the two prohibitions, which Greek never builds from
+// the imperative — μη(ν) + the να-form, i.e. the future without θα.
+function imperative(v) {
+    if (!v || !v.imperative || !v.future) return [];
+    const subj = p => v.future[p].split(" / ")[0].replace(/^θα /, "");
+    return [
+        { label: "εσύ (you) · do it!",         form: v.imperative[0] },
+        { label: "εσείς (you all) · do it!",   form: v.imperative[1] },
+        { label: "εσύ (you) · don't! (μη)",    form: withNot("μη", subj(1)) },
+        { label: "εσείς (you all) · don't! (μη)", form: withNot("μη", subj(4)) }
+    ];
+}
+
+return { forms, isVerb: e => !!forms(e), accentFromEnd, syllables, imperative, withNot };
 
 })();

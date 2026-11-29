@@ -11,8 +11,12 @@ const TENSES = [
     ["Ενεστώτας — present",     "present",   "now"],
     ["Παρατατικός — imperfect", "imperfect", "was …-ing / used to"],
     ["Αόριστος — past",         "aorist",    "did it once"],
-    ["Μέλλοντας — future",      "future",    "will (θα)"]
+    ["Μέλλοντας — future",      "future",    "will (θα)"],
+    ["Προστακτική — command",   "imperative", "do it! / don't!"]
 ];
+// As in js/conjchoice.js: "All tenses" is the four tenses of the indicative,
+// and the imperative, with its own persons, is only asked on its own.
+const MIXED = ["present", "imperfect", "aorist", "future"];
 const TENSE_OF = Object.fromEntries(TENSES.map(([gr, t]) => [gr, t]));
 const HINT_OF  = Object.fromEntries(TENSES.map(([, t, hint]) => [t, hint]));
 const TOPICS   = TENSES.map(([gr]) => gr);
@@ -31,7 +35,7 @@ function shuffle(arr) {
     return a;
 }
 
-function tensesOf(v) { return TENSES.map(([, t]) => t).filter(t => v[t]); }
+function tensesOf(v) { return MIXED.filter(t => v[t]); }
 
 // Verbs are dealt from a shuffled queue that survives reloads, so every verb
 // comes up once before any verb comes up twice.
@@ -54,10 +58,37 @@ function takeFromQueue(verbs, size) {
     return taken.map(l => byLemma.get(l));
 }
 
+// εσύ / εσείς, do it / don't — dealt from a deck so a round covers all four.
+function imperativeRound(n) {
+    const pool = (window.CONJUGATIONS || []).filter(v => v.imperative);
+    const label = TENSES.find(([, t]) => t === "imperative")[0];
+    const round = [];
+    let deck = [];
+    for (const v of takeFromQueue(pool, Math.min(n, pool.length))) {
+        if (!deck.length) deck = shuffle([0, 1, 2, 3]);
+        const person = deck.shift();
+        const cell = window.CONJUGATOR.imperative(v)[person];
+        if (!cell) continue;
+        round.push({
+            topic:   label,
+            sub:     cell.label,
+            prompt:  v.lemma,
+            gloss:   v.english,
+            english: v.english,
+            answer:  cell.form,              // "σήκω / σηκώσου": either is accepted
+            target:  "imperative — " + cell.label,
+            lemma:   v.lemma,
+            tense:   "imperative", person
+        });
+    }
+    return round;
+}
+
 function buildRound(topic, n) {
     const verbs = window.CONJUGATIONS || [];
     if (!verbs.length) return [];
     n = n || 10;
+    if (TENSE_OF[topic] === "imperative") return imperativeRound(n);
 
     const wanted = topic && TENSE_OF[topic] ? TENSE_OF[topic] : null;
     const pool = wanted ? verbs.filter(v => v[wanted]) : verbs;

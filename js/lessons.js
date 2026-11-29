@@ -64,6 +64,15 @@ const LIST = [
         texts:  ["m6"]
     },
     {
+        n: 18,
+        gr: "Επαναληπτικό μάθημα (15–17)",
+        en: "Review of 15–17",
+        // pp. 223–224: aorist (2, 3), imperative (4), comparison (6), adverbs (7)
+        topics: ["aorist", "imperative", "comparatives", "adverbs"],
+        words:  [],
+        texts:  []
+    },
+    {
         n: 19,
         gr: "Χρόνια Πολλά!",
         en: "Feasts and holidays",

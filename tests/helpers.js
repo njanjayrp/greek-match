@@ -23,7 +23,7 @@ export function loadLibs() {
         setItem: (k, v) => { store[k] = String(v); },
         removeItem: k => { delete store[k]; }
     };
-    for (const f of ["conjugations.js", "conjugator.js", "conjchoice.js", "conjtype.js", "datetime.js", "compare.js", "lessons.js", "grammar.js", "practice.js"]) {
+    for (const f of ["conjugations.js", "conjugator.js", "conjchoice.js", "conjtype.js", "datetime.js", "compare.js", "wordform.js", "lessons.js", "grammar.js", "practice.js"]) {
         new Function("window", "localStorage", readSrc(f))(win, win.localStorage);
     }
     return win;
@@ -85,7 +85,7 @@ export async function bootApp(seed = {}) {
         json: async () => JSON.parse(Deno.readTextFileSync(ROOT + url.replace("./", ""))),
     });
 
-    const src = ["conjugations.js", "conjugator.js", "conjchoice.js", "conjtype.js", "datetime.js", "compare.js", "lessons.js", "grammar.js", "practice.js", "game.js", "browse.js", "reading.js"]
+    const src = ["conjugations.js", "conjugator.js", "conjchoice.js", "conjtype.js", "datetime.js", "compare.js", "wordform.js", "lessons.js", "grammar.js", "practice.js", "game.js", "browse.js", "reading.js"]
         .map(readSrc).join("\n");
     const api = new Function(
         "window", "document", "localStorage", "fetch", "navigator", "location", "setTimeout",

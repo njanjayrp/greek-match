@@ -1588,6 +1588,101 @@
     "lesson": 16
   },
   {
+    "id": "sygkrisi-005",
+    "topic": "Σύγκριση",
+    "en": "The national exams are the hardest of all.",
+    "template": "Οι πανελλήνιες εξετάσεις είναι {0} από όλες.",
+    "blanks": [
+      {
+        "answer": "οι πιο δύσκολες",
+        "options": [
+          "οι πιο δύσκολες",
+          "πιο δύσκολες",
+          "οι πιο δύσκολοι",
+          "τα πιο δύσκολα"
+        ],
+        "hint": "the hardest — superlative, agrees with οι εξετάσεις (δύσκολος)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "sygkrisi-006",
+    "topic": "Σύγκριση",
+    "en": "The trip to Crete is longer than the trip to Paros.",
+    "template": "Το ταξίδι στην Κρήτη είναι {0} από το ταξίδι στην Πάρο.",
+    "blanks": [
+      {
+        "answer": "πιο μακρινό",
+        "options": [
+          "πιο μακρινό",
+          "το πιο μακρινό",
+          "πιο μακρινός",
+          "πιο μακρινή"
+        ],
+        "hint": "further — comparative, agrees with το ταξίδι (μακρινός)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "sygkrisi-007",
+    "topic": "Σύγκριση",
+    "en": "My student years were the best of all.",
+    "template": "Τα φοιτητικά μου χρόνια ήταν {0} από όλα.",
+    "blanks": [
+      {
+        "answer": "τα πιο ωραία",
+        "options": [
+          "τα πιο ωραία",
+          "πιο ωραία",
+          "οι πιο ωραίοι",
+          "το πιο ωραίο"
+        ],
+        "hint": "the nicest — superlative, agrees with τα χρόνια (ωραίος)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "sygkrisi-008",
+    "topic": "Σύγκριση",
+    "en": "A registered letter is more expensive than an ordinary one.",
+    "template": "Το συστημένο γράμμα είναι {0} από το απλό.",
+    "blanks": [
+      {
+        "answer": "πιο ακριβό",
+        "options": [
+          "πιο ακριβό",
+          "το πιο ακριβό",
+          "πιο ακριβός",
+          "πιο ακριβή"
+        ],
+        "hint": "more expensive — comparative, agrees with το γράμμα (ακριβός)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "sygkrisi-009",
+    "topic": "Σύγκριση",
+    "en": "Olympus is the highest mountain in Greece.",
+    "template": "Ο Όλυμπος είναι {0} βουνό στην Ελλάδα.",
+    "blanks": [
+      {
+        "answer": "το πιο ψηλό",
+        "options": [
+          "το πιο ψηλό",
+          "πιο ψηλό",
+          "ο πιο ψηλός",
+          "το πιο ψηλός"
+        ],
+        "hint": "the highest — superlative, agrees with το βουνό (ψηλός)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
     "id": "pathitiki-001",
     "topic": "Παθητική Φωνή",
     "en": "This book was written by my brother who is an author.",
@@ -3082,6 +3177,158 @@
     "lesson": 17
   },
   {
+    "id": "prostaktiki-011",
+    "topic": "Προστακτική",
+    "en": "My throat hurts! — Drink a hot tea.",
+    "template": "Πονάει ο λαιμός μου! — {0} ένα ζεστό τσάι.",
+    "blanks": [
+      {
+        "answer": "Πιες",
+        "options": [
+          "Πιες",
+          "Πιείτε",
+          "Πίνεις",
+          "Ήπιες"
+        ],
+        "hint": "drink — εσύ, irregular (πίνω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-012",
+    "topic": "Προστακτική",
+    "en": "We smoke a lot! — Quit smoking.",
+    "template": "Καπνίζουμε πολύ! — {0} το τσιγάρο.",
+    "blanks": [
+      {
+        "answer": "Κόψτε",
+        "options": [
+          "Κόψτε",
+          "Κόψε",
+          "Κόβετε",
+          "Κόψατε"
+        ],
+        "hint": "quit — they said «we», so εσείς (κόβω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-013",
+    "topic": "Προστακτική",
+    "en": "I think I have a fever. — Take your temperature.",
+    "template": "Νομίζω ότι έχω πυρετό. — {0} θερμόμετρο.",
+    "blanks": [
+      {
+        "answer": "Βάλε",
+        "options": [
+          "Βάλε",
+          "Βάλτε",
+          "Βάζεις",
+          "Έβαλες"
+        ],
+        "hint": "put — εσύ (βάζω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-014",
+    "topic": "Προστακτική",
+    "en": "My stomach hurts today. — Don't eat fried food.",
+    "template": "Πονάει το στομάχι μου σήμερα. — {0} τηγανητά.",
+    "blanks": [
+      {
+        "answer": "Μη φας",
+        "options": [
+          "Μη φας",
+          "Μη φάε",
+          "Δεν τρως",
+          "Μη φάτε"
+        ],
+        "hint": "don't eat — εσύ: μη + να-form (τρώω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-015",
+    "topic": "Προστακτική",
+    "en": "I feel tired. — Take some time off work.",
+    "template": "Νιώθω κουρασμένος. — {0} άδεια από τη δουλειά.",
+    "blanks": [
+      {
+        "answer": "Πάρε",
+        "options": [
+          "Πάρε",
+          "Πάρτε",
+          "Παίρνεις",
+          "Πήρες"
+        ],
+        "hint": "take — εσύ, irregular (παίρνω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-016",
+    "topic": "Προστακτική",
+    "en": "We don't have a phone line. — Go to the phone company.",
+    "template": "Δεν έχουμε τηλέφωνο. — {0} στον Ο.Τ.Ε.",
+    "blanks": [
+      {
+        "answer": "Πηγαίνετε",
+        "options": [
+          "Πηγαίνετε",
+          "Πήγαινε",
+          "Πήγατε",
+          "Πηγαίνεις"
+        ],
+        "hint": "go — they said «we», so εσείς (πηγαίνω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-017",
+    "topic": "Προστακτική",
+    "en": "I'm going to the bank to withdraw money. — Don't forget your bankbook.",
+    "template": "Πάω στην τράπεζα για ανάληψη. — {0} το βιβλιάριο.",
+    "blanks": [
+      {
+        "answer": "Μην ξεχάσεις",
+        "options": [
+          "Μην ξεχάσεις",
+          "Μη ξέχασε",
+          "Δεν ξεχνάς",
+          "Μην ξεχάσετε"
+        ],
+        "hint": "don't forget — εσύ: μην + να-form (ξεχνάω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "prostaktiki-018",
+    "topic": "Προστακτική",
+    "en": "My head hurts from the heat! — Wet your head with water.",
+    "template": "Πονάει το κεφάλι μου από τη ζέστη! — {0} το κεφάλι σου με νερό.",
+    "blanks": [
+      {
+        "answer": "Βρέξε",
+        "options": [
+          "Βρέξε",
+          "Βρέξτε",
+          "Βρέχεις",
+          "Έβρεξες"
+        ],
+        "hint": "wet — εσύ (βρέχω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
     "id": "epirrimata-001",
     "topic": "Επιρρήματα",
     "en": "We will arrive in Thessaloniki early. Giannis drives fast.",
@@ -3346,6 +3593,101 @@
       }
     ],
     "lesson": 16
+  },
+  {
+    "id": "epirrimata-015",
+    "topic": "Επιρρήματα",
+    "en": "I took cough syrup and now I breathe easily.",
+    "template": "Ήπια σιρόπι για τον βήχα και τώρα ανασαίνω {0}.",
+    "blanks": [
+      {
+        "answer": "εύκολα",
+        "options": [
+          "εύκολα",
+          "εύκολος",
+          "εύκολη",
+          "εύκολο"
+        ],
+        "hint": "easily — adverb of εύκολος"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "epirrimata-016",
+    "topic": "Επιρρήματα",
+    "en": "The buses were on strike. I walked to university and arrived late.",
+    "template": "Είχαν απεργία τα λεωφορεία. Πήγα στο πανεπιστήμιο με τα πόδια και έφτασα {0}.",
+    "blanks": [
+      {
+        "answer": "αργά",
+        "options": [
+          "αργά",
+          "αργός",
+          "αργή",
+          "αργό"
+        ],
+        "hint": "late — adverb of αργός"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "epirrimata-017",
+    "topic": "Επιρρήματα",
+    "en": "My sister goes to the dentist often.",
+    "template": "Η αδερφή μου πηγαίνει {0} στον οδοντίατρο.",
+    "blanks": [
+      {
+        "answer": "συχνά",
+        "options": [
+          "συχνά",
+          "συχνός",
+          "συχνή",
+          "συχνό"
+        ],
+        "hint": "often — adverb of συχνός"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "epirrimata-018",
+    "topic": "Επιρρήματα",
+    "en": "We spent three days on Hydra and had a fantastic time.",
+    "template": "Πήγαμε τριήμερο στην Ύδρα και περάσαμε {0}.",
+    "blanks": [
+      {
+        "answer": "φανταστικά",
+        "options": [
+          "φανταστικά",
+          "φανταστικοί",
+          "φανταστικός",
+          "φανταστική"
+        ],
+        "hint": "fantastically — adverb of φανταστικός"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "epirrimata-019",
+    "topic": "Επιρρήματα",
+    "en": "Banks and post offices are open every day.",
+    "template": "Οι τράπεζες και τα ταχυδρομεία είναι ανοιχτά {0}.",
+    "blanks": [
+      {
+        "answer": "καθημερινά",
+        "options": [
+          "καθημερινά",
+          "καθημερινός",
+          "καθημερινές",
+          "καθημερινό"
+        ],
+        "hint": "daily — adverb of καθημερινός"
+      }
+    ],
+    "lesson": 18
   },
   {
     "id": "aoristos-008",
@@ -3881,6 +4223,314 @@
       }
     ],
     "lesson": 15
+  },
+  {
+    "id": "aoristos-033",
+    "topic": "Αόριστος",
+    "en": "Yesterday I went to the bank and opened an account.",
+    "template": "Χθες πήγα στην τράπεζα και {0} έναν λογαριασμό.",
+    "blanks": [
+      {
+        "answer": "άνοιξα",
+        "options": [
+          "άνοιξα",
+          "άνοιγα",
+          "ανοίξω",
+          "άνοιξε"
+        ],
+        "hint": "opened — εγώ (ανοίγω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-034",
+    "topic": "Αόριστος",
+    "en": "On New Year's Day my sister and I sent a card to our cousin in Canada.",
+    "template": "Την Πρωτοχρονιά η αδερφή μου κι εγώ {0} μια ευχετήρια κάρτα στην ξαδέρφη μας στον Καναδά.",
+    "blanks": [
+      {
+        "answer": "στείλαμε",
+        "options": [
+          "στείλαμε",
+          "στέλναμε",
+          "έστειλαν",
+          "στείλατε"
+        ],
+        "hint": "we sent — εμείς (στέλνω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-035",
+    "topic": "Αόριστος",
+    "en": "Christos had a terrible headache and went to the hospital.",
+    "template": "Ο Χρήστος {0} τρομερό πονοκέφαλο και {1} στο νοσοκομείο.",
+    "blanks": [
+      {
+        "answer": "είχε",
+        "options": [
+          "είχε",
+          "έχει",
+          "είχα",
+          "είχαν"
+        ],
+        "hint": "had — αυτός (έχω has only είχα)"
+      },
+      {
+        "answer": "πήγε",
+        "options": [
+          "πήγε",
+          "πήγαινε",
+          "πήγα",
+          "πάει"
+        ],
+        "hint": "went — αυτός (πηγαίνω, irregular)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-036",
+    "topic": "Αόριστος",
+    "en": "My daughter sat the national exams and got into the Polytechnic.",
+    "template": "Η κόρη μου {0} πανελλήνιες εξετάσεις και {1} στο Πολυτεχνείο.",
+    "blanks": [
+      {
+        "answer": "έδωσε",
+        "options": [
+          "έδωσε",
+          "έδινε",
+          "έδωσα",
+          "δίνει"
+        ],
+        "hint": "sat — αυτή (δίνω εξετάσεις)"
+      },
+      {
+        "answer": "πέρασε",
+        "options": [
+          "πέρασε",
+          "περνούσε",
+          "πέρασα",
+          "περνάει"
+        ],
+        "hint": "got in — αυτή (περνάω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-037",
+    "topic": "Αόριστος",
+    "en": "The day before yesterday the post office was crowded and Anna was held up quite a while.",
+    "template": "Προχτές {0} πολύς κόσμος στο ταχυδρομείο και η Άννα {1} αρκετά.",
+    "blanks": [
+      {
+        "answer": "ήταν",
+        "options": [
+          "ήταν",
+          "είναι",
+          "ήμουν",
+          "ήσουν"
+        ],
+        "hint": "there was — είμαι has only ήταν"
+      },
+      {
+        "answer": "καθυστέρησε",
+        "options": [
+          "καθυστέρησε",
+          "καθυστερούσε",
+          "καθυστέρησα",
+          "καθυστερεί"
+        ],
+        "hint": "was delayed — αυτή (καθυστερώ)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-038",
+    "topic": "Αόριστος",
+    "en": "Kids, you sat in the sun for hours and got red.",
+    "template": "Παιδιά, {0} πολλές ώρες στον ήλιο και {1}.",
+    "blanks": [
+      {
+        "answer": "καθίσατε",
+        "options": [
+          "καθίσατε",
+          "καθόσασταν",
+          "καθίσαμε",
+          "κάθεστε"
+        ],
+        "hint": "you sat — εσείς (κάθομαι)"
+      },
+      {
+        "answer": "κοκκινίσατε",
+        "options": [
+          "κοκκινίσατε",
+          "κοκκινίζατε",
+          "κοκκινίσαμε",
+          "κοκκινίζετε"
+        ],
+        "hint": "you went red — εσείς (κοκκινίζω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-039",
+    "topic": "Αόριστος",
+    "en": "Last year I went to Paris with my family. We travelled by plane.",
+    "template": "Πέρυσι πήγα με την οικογένειά μου στο Παρίσι. {0} με αεροπλάνο.",
+    "blanks": [
+      {
+        "answer": "Ταξιδέψαμε",
+        "options": [
+          "Ταξιδέψαμε",
+          "Ταξιδεύαμε",
+          "Ταξιδέψατε",
+          "Ταξίδεψα"
+        ],
+        "hint": "we travelled — εμείς (ταξιδεύω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-040",
+    "topic": "Αόριστος",
+    "en": "Statistics say many tourists came to Greece last month. In Crete the hotels filled up.",
+    "template": "Οι στατιστικές λένε ότι τον προηγούμενο μήνα ήρθαν στην Ελλάδα πολλοί τουρίστες. Στην Κρήτη {0} τα ξενοδοχεία.",
+    "blanks": [
+      {
+        "answer": "γέμισαν",
+        "options": [
+          "γέμισαν",
+          "γέμιζαν",
+          "γέμισε",
+          "γεμίζουν"
+        ],
+        "hint": "filled up — αυτά (γεμίζω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-041",
+    "topic": "Αόριστος",
+    "en": "Yesterday the post offices were closed all over the country. The staff went on strike.",
+    "template": "Χτες τα ταχυδρομεία {0} κλειστά σε όλη τη χώρα. Οι υπάλληλοι {1} απεργία.",
+    "blanks": [
+      {
+        "answer": "ήταν",
+        "options": [
+          "ήταν",
+          "είναι",
+          "ήμασταν",
+          "ήσασταν"
+        ],
+        "hint": "were — αυτά (είμαι has only ήταν)"
+      },
+      {
+        "answer": "έκαναν",
+        "options": [
+          "έκαναν",
+          "έκανε",
+          "κάνουν",
+          "κάναμε"
+        ],
+        "hint": "went on (strike) — αυτοί (κάνω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-042",
+    "topic": "Αόριστος",
+    "en": "Last Tuesday a dolphin came out onto the shore at Porto Germeno. A man phoned the town council.",
+    "template": "Την περασμένη Τρίτη ένα δελφίνι {0} στην ακτή στο Πόρτο Γερμενό. Ένας κύριος {1} στον Δήμο.",
+    "blanks": [
+      {
+        "answer": "βγήκε",
+        "options": [
+          "βγήκε",
+          "έβγαινε",
+          "βγήκαν",
+          "βγαίνει"
+        ],
+        "hint": "came out — αυτό (βγαίνω, irregular)"
+      },
+      {
+        "answer": "τηλεφώνησε",
+        "options": [
+          "τηλεφώνησε",
+          "τηλεφωνούσε",
+          "τηλεφώνησα",
+          "τηλεφωνεί"
+        ],
+        "hint": "phoned — αυτός (τηλεφωνώ)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-043",
+    "topic": "Αόριστος",
+    "en": "Soon a group of environmentalists arrived. In the end the dolphin went back into the sea.",
+    "template": "Μετά από λίγο {0} μια ομάδα από οικολόγους. Τελικά, το δελφίνι {1} πίσω στη θάλασσα.",
+    "blanks": [
+      {
+        "answer": "έφτασε",
+        "options": [
+          "έφτασε",
+          "έφτανε",
+          "έφτασαν",
+          "φτάνει"
+        ],
+        "hint": "arrived — μια ομάδα is singular (φτάνω)"
+      },
+      {
+        "answer": "γύρισε",
+        "options": [
+          "γύρισε",
+          "γύριζε",
+          "γύρισαν",
+          "γυρίζει"
+        ],
+        "hint": "went back — αυτό (γυρίζω)"
+      }
+    ],
+    "lesson": 18
+  },
+  {
+    "id": "aoristos-044",
+    "topic": "Αόριστος",
+    "en": "The night before last a well-known actress gave birth at a clinic in Athens. The doctors said mother and baby are both very well.",
+    "template": "Προχτές το βράδυ {0} σε κλινική στην Αθήνα η γνωστή ηθοποιός Α.Π. Οι γιατροί {1} ότι και η μητέρα και το μωρό είναι πολύ καλά στην υγεία τους.",
+    "blanks": [
+      {
+        "answer": "γέννησε",
+        "options": [
+          "γέννησε",
+          "γεννούσε",
+          "γέννησα",
+          "γεννάει"
+        ],
+        "hint": "gave birth — αυτή (γεννάω)"
+      },
+      {
+        "answer": "είπαν",
+        "options": [
+          "είπαν",
+          "έλεγαν",
+          "είπε",
+          "λένε"
+        ],
+        "hint": "said — αυτοί (λέω, irregular)"
+      }
+    ],
+    "lesson": 18
   },
   {
     "id": "mellontas-001",

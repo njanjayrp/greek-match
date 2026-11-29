@@ -9,6 +9,10 @@
 
 window.GRAMMAR = (function () {
 
+// The drill that mixes the tenses mixes these four; the imperative is drilled
+// under its own topic, Προστακτική.
+const FOUR_TENSES = ["Ενεστώτας — present", "Παρατατικός — imperfect", "Αόριστος — past", "Μέλλοντας — future"];
+
 const TOPICS = [
     {
         id: "comparatives",
@@ -100,6 +104,8 @@ const TOPICS = [
         blurb: "Telling someone to do something: γράψε, γράψτε, μη γράψεις",
         area: "Ρήματα",
         sentences: ["Προστακτική"],
+        drills: [{ format: "choose", src: "js/conjchoice.js", global: "CONJCHOICE", subs: ["Προστακτική — command"] },
+                 { format: "write",  src: "js/conjtype.js",   global: "CONJTYPE",   subs: ["Προστακτική — command"] }],
         manual: `<article class="manual">
     <h2>Προστακτική — telling someone to do something</h2>
     <p class="manual-lead">The imperative is built off the <b>future stem</b>, not the present one.
@@ -178,7 +184,54 @@ const TOPICS = [
     are worth knowing cold. Note that the negative of an irregular is regular again:
     <b>έλα</b> but <b>μην έρθεις</b>, <b>πες</b> but <b>μην πεις</b>.</p>
 
-    <h3>6. Λάθη που κοστίζουν</h3>
+    <h3>6. Ρήματα σε -άω και -ώ</h3>
+    <p>With <b>-άω</b> verbs the singular usually has a short form: drop the <b>-άω</b>, add <b>-α</b>,
+    and stress the syllable before it. The plural comes off the future stem as usual.</p>
+    <table class="manual-table">
+        <thead><tr><th>ρήμα</th><th>εσύ</th><th>εσείς</th></tr></thead>
+        <tbody>
+            <tr><td>ρωτάω</td><td><b>ρώτα</b> (ρώτησε)</td><td>ρωτήστε</td></tr>
+            <tr><td>κοιτάω</td><td><b>κοίτα</b> (κοίταξε)</td><td>κοιτάξτε</td></tr>
+            <tr><td>ξυπνάω</td><td><b>ξύπνα</b> (ξύπνησε)</td><td>ξυπνήστε</td></tr>
+            <tr><td>πετάω</td><td><b>πέτα</b> (πέταξε)</td><td>πετάξτε</td></tr>
+            <tr><td>τραβάω</td><td><b>τράβα</b> (τράβηξε)</td><td>τραβήξτε</td></tr>
+        </tbody>
+    </table>
+    <p class="manual-note"><b>-ώ</b> verbs (and a few -άω ones) just follow the rule from section 1:
+    οδηγώ → <b>οδήγησε / οδηγήστε</b> · τηλεφωνώ → <b>τηλεφώνησε / τηλεφωνήστε</b> ·
+    καλώ → <b>κάλεσε / καλέστε</b> · ξεχνάω → <b>ξέχασε / ξεχάστε</b>.</p>
+
+    <h3>7. Ρήματα σε -ομαι</h3>
+    <p>Verbs in <b>-ομαι</b> end in <b>-ου</b> for εσύ and <b>-είτε</b> for εσείς.
+    The εσείς form is simply the να-form with -είτε: να σκεφτ<b>είτε</b> → σκεφτ<b>είτε</b>.</p>
+    <table class="manual-table">
+        <thead><tr><th>ρήμα</th><th>να …</th><th>εσύ</th><th>εσείς</th></tr></thead>
+        <tbody>
+            <tr><td>σκέφτομαι</td><td>να σκεφτώ</td><td>σκέψ<b>ου</b></td><td>σκεφτ<b>είτε</b></td></tr>
+            <tr><td>κοιμάμαι</td><td>να κοιμηθώ</td><td>κοιμήσ<b>ου</b></td><td>κοιμηθ<b>είτε</b></td></tr>
+            <tr><td>σηκώνομαι</td><td>να σηκωθώ</td><td>σήκω / σηκώσ<b>ου</b></td><td>σηκωθ<b>είτε</b></td></tr>
+            <tr><td>κάθομαι</td><td>να κάτσω</td><td>κάτσε</td><td>καθίστε</td></tr>
+            <tr><td>έρχομαι</td><td>να έρθω</td><td>έλα</td><td>ελάτε</td></tr>
+        </tbody>
+    </table>
+    <p class="manual-note">The last two break the pattern. They are in the irregular list above, and you
+    hear them every day.</p>
+
+    <h3>8. Στην καθημερινή ζωή</h3>
+    <ul class="manual-examples">
+        <li><b>Κλείσε</b> το παράθυρο, κάνει κρύο!</li>
+        <li><b>Πάρε</b> το φάρμακο μετά το φαγητό.</li>
+        <li><b>Ρώτα</b> τον γιατρό πριν πάρεις το φάρμακο.</li>
+        <li><b>Πληρώστε</b> στο ταμείο, παρακαλώ.</li>
+        <li><b>Κατεβείτε</b> στην επόμενη στάση.</li>
+        <li><b>Βάλε</b> τη ζώνη σου!</li>
+        <li><b>Φέρε</b> μου ένα τσάι, σε παρακαλώ.</li>
+        <li><b>Μην ξεχάσεις</b> το διαβατήριο!</li>
+        <li><b>Μην ανοίξετε</b> τη βαλίτσα μέχρι το ξενοδοχείο.</li>
+        <li><b>Μην αγοράσεις</b> εισιτήριο, το έχω εγώ.</li>
+    </ul>
+
+    <h3>9. Λάθη που κοστίζουν</h3>
     <ul class="manual-examples manual-bad">
         <li><s>Μη γράψε στον πίνακα!</s> → μη <b>γράψεις</b> (the negative never uses the imperative form)</li>
         <li><s>Κύριε, κάτσε εδώ.</s> → <b>Καθίστε</b> εδώ (one stranger, but you address them as εσείς)</li>
@@ -664,8 +717,8 @@ const TOPICS = [
     <p class="manual-note">Κάθε χρόνος έχει και δική του σελίδα. Εδώ έρχονται ανακατεμένοι,
     που είναι το δύσκολο: πρώτα διάλεξε χρόνο, μετά πρόσωπο.</p>
 </article>`,
-        drills: [{ format: "choose", src: "js/conjchoice.js", global: "CONJCHOICE" },
-                 { format: "write",  src: "js/conjtype.js",   global: "CONJTYPE" }]
+        drills: [{ format: "choose", src: "js/conjchoice.js", global: "CONJCHOICE", subs: FOUR_TENSES },
+                 { format: "write",  src: "js/conjtype.js",   global: "CONJTYPE",   subs: FOUR_TENSES }]
     },
     {
         id: "present",
@@ -828,6 +881,7 @@ const TOPICS = [
         blurb: "Endings and joins that build new words: σχολείο → σχολικός, βόρειος + δυτικός → βορειοδυτικός.",
         area: "Λεξιλόγιο",
         sentences: ["Παραγωγή Λέξεων"],
+        drills: [{ format: "choose", src: "js/wordform.js", global: "WORDFORM" }],
         manual: `<article class="manual">
     <h2>Παραγωγή Λέξεων — building words</h2>
     <p class="manual-lead">Greek builds most new words in one of two ways: it adds an <b>ending</b> to a word
@@ -839,12 +893,12 @@ const TOPICS = [
     <table class="manual-table">
         <thead><tr><th>κατάληξη</th><th>for</th><th>ουσιαστικό → επίθετο</th></tr></thead>
         <tbody>
-            <tr><td><b>-ικός</b></td><td>“to do with”, the default</td><td>σχολείο → σχολ<b>ικός</b> · ιστορία → ιστορ<b>ικός</b> · τουρισμός → τουριστ<b>ικός</b> · σπίτι → σπιτ<b>ικός</b> · παιδί → παιδ<b>ικός</b> · Κρήτη → κρητ<b>ικός</b> · ανατολή → ανατολ<b>ικός</b></td></tr>
-            <tr><td><b>-ινός</b></td><td>time of day, season, day</td><td>πρωί → πρω<b>ινός</b> · βράδυ → βραδ<b>ινός</b> · απόγευμα → απογευματ<b>ινός</b> · καλοκαίρι → καλοκαιρ<b>ινός</b> · σήμερα → σημερ<b>ινός</b> · χθες → χθεσ<b>ινός</b></td></tr>
-            <tr><td><b>-ινος</b> (stress stays back)</td><td>what something is made of</td><td>ξύλο → ξύλ<b>ινος</b> · πέτρα → πέτρ<b>ινος</b> · γυαλί → γυάλ<b>ινος</b> · μαλλί → μάλλ<b>ινος</b> · χαρτί → χάρτ<b>ινος</b></td></tr>
-            <tr><td><b>-ένιος</b></td><td>made of, mostly metal</td><td>ασήμι → ασημ<b>ένιος</b> · σίδερο → σιδερ<b>ένιος</b></td></tr>
+            <tr><td><b>-ικός</b></td><td>“to do with”, the default</td><td>τράπεζα → τραπεζ<b>ικός</b> (λογαριασμός) · φύση → φυσ<b>ικός</b> · κέντρο → κεντρ<b>ικός</b> · φίλος → φιλ<b>ικός</b> · φοιτητής → φοιτητ<b>ικός</b> · σχολείο → σχολ<b>ικός</b> · ανατολή → ανατολ<b>ικός</b></td></tr>
+            <tr><td><b>-ινός</b></td><td>time of day, season, day</td><td>καλοκαίρι → καλοκαιρ<b>ινός</b> (καλοκαιρινές διακοπές) · φθινόπωρο → φθινοπωρ<b>ινός</b> · πρωί → πρω<b>ινός</b> · βράδυ → βραδ<b>ινός</b> · απόγευμα → απογευματ<b>ινός</b> · σήμερα → σημερ<b>ινός</b></td></tr>
+            <tr><td><b>-ινος</b> (stress stays back)</td><td>what something is made of</td><td>μαλλί → μάλλ<b>ινος</b> · γούνα → γούν<b>ινος</b> · βελούδο → βελούδ<b>ινος</b> · χαρτί → χάρτ<b>ινος</b> · ξύλο → ξύλ<b>ινος</b> · πέτρα → πέτρ<b>ινος</b></td></tr>
+            <tr><td><b>-ένιος</b></td><td>made of, mostly metal</td><td>σίδερο → σιδερ<b>ένιος</b> · ασήμι → ασημ<b>ένιος</b></td></tr>
             <tr><td><b>-ωτός</b></td><td>made of (fabric)</td><td>μετάξι → μεταξ<b>ωτός</b></td></tr>
-            <tr><td><b>-ερός</b></td><td>full of, having</td><td>βαμβάκι → βαμβακ<b>ερός</b> · λάδι → λαδ<b>ερός</b> · δροσιά → δροσ<b>ερός</b></td></tr>
+            <tr><td><b>-ερός</b></td><td>having, full of (and cotton)</td><td>μύτη → μυτ<b>ερός</b> (pointed) · τρόμος → τρομ<b>ερός</b> · λάδι → λαδ<b>ερός</b> · δροσιά → δροσ<b>ερός</b> · βαμβάκι → βαμβακ<b>ερός</b></td></tr>
             <tr><td><b>-ιάτικος / -άτικος</b></td><td>season or place, everyday speech</td><td>χειμώνας → χειμων<b>ιάτικος</b> · άνοιξη → ανοιξ<b>ιάτικος</b> · χωριό → χωρι<b>άτικος</b> (χωριάτικη σαλάτα)</td></tr>
         </tbody>
     </table>
@@ -865,7 +919,11 @@ const TOPICS = [
             <tr><td>η νύχτα · το μεσημέρι · αύριο</td><td><b>νυχτερινός · μεσημεριανός · αυριανός</b></td><td>time words, but not plain -ινός</td></tr>
             <tr><td>ο χειμώνας</td><td><b>χειμωνιάτικος</b> / <b>χειμερινός</b></td><td>two forms: everyday and formal (Χειμερινοί Ολυμπιακοί Αγώνες)</td></tr>
             <tr><td>η θάλασσα</td><td><b>θαλασσινός</b></td><td>-ινός, but not about time (τα θαλασσινά = seafood)</td></tr>
-            <tr><td>το δέρμα · το πρόβλημα · το σώμα</td><td><b>δερμάτινος · προβληματικός · σωματικός</b></td><td>nouns in <b>-μα</b> add <b>-ατ-</b> first, as in the plural (τα δέρματα)</td></tr>
+            <tr><td>το δέρμα · το απόγευμα · το πρόβλημα</td><td><b>δερμάτινος · απογευματινός · προβληματικός</b></td><td>nouns in <b>-μα</b> add <b>-ατ-</b> first, as in the plural (τα δέρματα)</td></tr>
+            <tr><td>ο τουρισμός · ο πολιτισμός</td><td><b>τουριστικός · πολιτιστικός</b></td><td>nouns in <b>-ισμός</b> turn the μ into τ: -ισμός → -ιστικός</td></tr>
+            <tr><td>το φως</td><td><b>φωτεινός</b></td><td>the stem is φωτ- (του φωτός), and the ending -εινός</td></tr>
+            <tr><td>ο γιατρός</td><td><b>ιατρικός</b></td><td>built on the old form ιατρός, as in το ιατρείο</td></tr>
+            <tr><td>η διαφορά</td><td><b>διαφορετικός</b></td><td>-ετικός, not -ικός</td></tr>
         </tbody>
     </table>
 
@@ -890,8 +948,26 @@ const TOPICS = [
             <tr><td>ανεβαίνω</td><td>κατεβαίνω</td><td>ανεβ<b>ο</b>κατεβαίνω</td><td>to go up and down</td></tr>
         </tbody>
     </table>
+    <p>Many words you already know are built this way:</p>
+    <table class="manual-table">
+        <thead><tr><th>λέξη 1</th><th>λέξη 2</th><th>σύνθετη</th><th></th></tr></thead>
+        <tbody>
+            <tr><td>ο πόνος</td><td>ο λαιμός</td><td>ο πον<b>ό</b>λαιμος</td><td>sore throat</td></tr>
+            <tr><td>ο πόνος</td><td>το κεφάλι</td><td>ο πον<b>ο</b>κέφαλος</td><td>headache</td></tr>
+            <tr><td>ο ήλιος</td><td>η θεραπεία</td><td>η ηλι<b>ο</b>θεραπεία</td><td>sunbathing</td></tr>
+            <tr><td>πολύς</td><td>η κατοικία</td><td>η πολυκατοικία</td><td>apartment block</td></tr>
+            <tr><td>μόνος</td><td>η κατοικία</td><td>η μον<b>ο</b>κατοικία</td><td>detached house</td></tr>
+            <tr><td>πολύς</td><td>ο θρόνος</td><td>η πολυθρόνα</td><td>armchair</td></tr>
+            <tr><td>η ακτίνα</td><td>η γραφή</td><td>η ακτιν<b>ο</b>γραφία</td><td>X-ray</td></tr>
+            <tr><td>ο αέρας</td><td>ο δρόμος</td><td>το αερ<b>ο</b>δρόμιο</td><td>airport</td></tr>
+            <tr><td>το χιόνι</td><td>ο δρόμος</td><td>το χιον<b>ο</b>δρομικό κέντρο</td><td>ski resort</td></tr>
+            <tr><td>το Σάββατο</td><td>η Κυριακή</td><td>το Σαββατ<b>ο</b>κύριακο</td><td>weekend</td></tr>
+            <tr><td>άσπρος</td><td>τα μαλλιά</td><td>ασπρ<b>ο</b>μάλλης</td><td>white-haired</td></tr>
+        </tbody>
+    </table>
+    <p class="manual-note"><b>πολύς</b> joins as <b>πολυ-</b> with no extra -ο-, because it already ends in a vowel.</p>
     <ul class="manual-examples">
-        <li><b>The last part decides the gender:</b> η σούπα → <b>η</b> ψαρόσουπα · ο χυμός → <b>ο</b> πορτοκαλόχυμος · το ποτήρι → <b>το</b> κρασοπότηρο.</li>
+        <li><b>The ending decides the gender:</b> -ος → <b>ο</b>, -α / -η → <b>η</b>, -ο / -ι → <b>το</b>. Usually that is the last word's own gender (η σούπα → <b>η</b> ψαρόσουπα · ο χυμός → <b>ο</b> πορτοκαλόχυμος), but when the ending changes, the gender changes with it: το κεφάλι → <b>ο</b> πονοκέφαλος · ο δρόμος → <b>το</b> αεροδρόμιο · ο θρόνος → <b>η</b> πολυθρόνα.</li>
         <li><b>Only the last part changes:</b> ελληνοτουρκικ<b>ός</b> / ελληνοτουρκικ<b>ή</b> / ελληνοτουρκικ<b>ό</b>, while ελληνο- stays put.</li>
         <li><b>The stress often moves</b> in nouns (ψ<b>ά</b>ρι → ψαρ<b>ό</b>σουπα). There is no rule you can rely on, so learn it with the word.</li>
     </ul>
@@ -947,7 +1023,7 @@ const TOPICS = [
         <li><s>ένα ξυλινό τραπέζι</s> → ένα <b>ξύλινο</b> τραπέζι (material: stress stays back)</li>
         <li><s>Μένω στο βόρειο.</s> → Μένω <b>στα βόρεια</b> (neuter plural)</li>
         <li><s>η δυτικοβόρεια Ελλάδα</s> → η <b>βορειοδυτική</b> Ελλάδα (north/south first)</li>
-        <li><s>το πορτοκαλόχυμο</s> → <b>ο</b> πορτοκαλόχυμος (ο χυμός decides)</li>
+        <li><s>το πονοκέφαλο</s> → <b>ο</b> πονοκέφαλος (-ος, even though it is το κεφάλι)</li>
         <li><s>Η σχολικός χρονιά</s> → η <b>σχολική</b> χρονιά (agrees with χρονιά)</li>
         <li><s>δερμίνος</s> → <b>δερμάτινος</b> (-μα nouns add -ατ-)</li>
     </ul>
