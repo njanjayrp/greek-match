@@ -91,13 +91,13 @@ export async function bootApp(seed = {}) {
         "window", "document", "localStorage", "fetch", "navigator", "location", "setTimeout",
         src + `
         return {
-            switchMode, switchGroup, switchLesson, selectRound, modePool, setLang, answerDates, sectionOf,
+            switchMode, switchGroup, switchSection, selectRound, modePool, setLang, answerDates, sectionOf,
             dates: () => ({ index: datesIndex, score: datesScore, question: datesRound[datesIndex] }),
             practice: () => ({ index: practiceIndex, score: practiceScore, total: practiceTotal,
                                length: practiceRound.length, item: practiceRound[practiceIndex],
                                items: practiceRound.slice() }),
             formatsFor: id => window.PRACTICE.formatsFor(id),
-            state: () => ({ mode, section, group, lesson, round, lang, words: allWords.length }),
+            state: () => ({ mode, section, group, round, lang, words: allWords.length }),
             grammar: () => window.GRAMMAR,
             el: id => document.getElementById(id),
         };`

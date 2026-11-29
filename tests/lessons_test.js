@@ -54,39 +54,19 @@ Deno.test("a tagged exercise belongs to a lesson that claims its topic", () => {
     }
 });
 
-Deno.test("picking a lesson narrows every section", async () => {
+Deno.test("the explanation says where in the book a topic is taught", async () => {
     const app = await bootApp();
-    app.switchLesson("17");
-    assertEquals(app.state().lesson, "17");
-
     app.switchMode("manual");
-    assertEquals(app.state().group, "imperative", "Grammar did not open the lesson's rule");
-
-    app.switchMode("mixed");
-    const items = app.practice().items;
-    assert(items.length, "no round for the lesson");
-    for (const i of items) {
-        if (i.kind === "fill") assertEquals(String(i.lesson), "17", i.id + " is not from Μάθημα 17");
-    }
-
-    app.switchMode("read");
-    assertEquals(app.state().group, "m6", "Reading did not open the lesson's text");
-
-    app.switchMode("match");
-    const groups = new Set(app.modePool().map(w => w.group));
-    for (const g of groups) {
-        assert(["At the doctor", "Doctors & specialists", "Bank & money"].includes(g),
-               "Match served " + g + ", which Μάθημα 17 never taught");
-    }
+    app.switchGroup("imperative");
+    const html = app.el("manual-container").innerHTML;
+    assert(html.includes("In the book: lesson 17, lesson 18"), "no book reference on the Commands page");
 });
 
-Deno.test("All lessons gives everything back", async () => {
-    const app = await bootApp({ greek_lesson: "17" });
-    assertEquals(app.state().lesson, "17");
-    app.switchLesson("__all__");
-    app.switchMode("match");
-    assert(app.modePool().length > 800, "the whole dictionary should be back");
-    app.switchMode("manual");
-    const app2 = await bootApp();
-    assertEquals(app2.state().lesson, "__all__", "a fresh app starts unfiltered");
+Deno.test("a lesson remembered from the old filter no longer narrows anything", async () => {
+    const app = await bootApp({ greek_lesson: "17", greek_mode: "match" });
+    assert(app.modePool().length > 800, "the whole dictionary should be there");
+    app.switchMode("choose");
+    app.switchGroup("aorist");
+    const lessons = new Set(app.practice().items.filter(i => i.kind === "fill").map(i => String(i.lesson)));
+    assert(!(lessons.size === 1 && lessons.has("17")), "still filtered to lesson 17");
 });

@@ -2,7 +2,7 @@
 //
 // A round can draw from two kinds of source — the generated drills registered
 // in js/grammar.js (Παραθετικά, the clock, the verb tenses) and the written
-// sentences in sentences.json — and Mixed interleaves them. Everything here is
+// sentences in sentences.json — and Choose interleaves them. Everything here is
 // pure: give it the sentences with setSentences() and it needs no DOM, which is
 // how tests/practice_test.js exercises it.
 //
@@ -13,7 +13,7 @@
 
 window.PRACTICE = (function () {
 
-const FORMATS = [["mixed", "Mixed"], ["choose", "Choose"], ["write", "Type"]];
+const FORMATS = [["choose", "Choose"], ["write", "Type"]];
 
 let sentences = [];
 let lesson    = null;          // null = every lesson
@@ -63,7 +63,7 @@ function formatsFor(value) {
     if (sub) {
         const formats = G().streams(topicId, null).filter(s => s.sub === sub).map(s => s.format);
         if (!formats.length) return [];
-        const only = ["mixed"];
+        const only = [];
         if (formats.includes("choose")) only.push("choose");
         if (formats.includes("write"))  only.push("write");
         return only;
@@ -77,7 +77,7 @@ function formatsFor(value) {
     }
     const hasFill   = sentencesFor(value).length > 0;
     if (!generated.length && !hasFill) return [];   // a topic with a manual and no exercises yet
-    const out = ["mixed"];
+    const out = [];
     if (generated.includes("choose") || hasFill) out.push("choose");
     if (generated.includes("write")) out.push("write");
     return out;

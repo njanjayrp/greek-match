@@ -1,7 +1,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import { bootApp } from "./helpers.js";
 
-const MODES = ["match", "type", "browse", "manual", "mixed", "choose", "write", "read"];
+const MODES = ["match", "type", "browse", "manual", "choose", "write", "read"];
 
 Deno.test("the app boots into Match with the whole word list", async () => {
     const app = await bootApp();
@@ -23,7 +23,7 @@ Deno.test("every mode can be switched to", async () => {
 Deno.test("switching modes moves the section bar with it", async () => {
     const app = await bootApp();
     app.switchMode("write");
-    assertEquals(app.state().section, "practice");
+    assertEquals(app.state().section, "grammar", "practice lives inside Grammar now");
     app.switchMode("read");
     assertEquals(app.state().section, "reading");
     app.switchMode("manual");
@@ -106,25 +106,24 @@ Deno.test("every topic fills a round in each format it offers", async () => {
     }
 });
 
-Deno.test("Grammar and Practice offer the same topics", async () => {
+Deno.test("every topic opens, both to read and to practise", async () => {
     const app = await bootApp();
     const ids = app.grammar().TOPICS.map(t => t.id);
     app.switchMode("manual");
     for (const id of ids) {
         app.switchGroup(id);
-        assertEquals(app.state().group, id, "the manual cannot open " + id);
+        assertEquals(app.state().group, id, "the explanation cannot open " + id);
     }
-    app.switchMode("mixed");
+    app.switchMode("choose");
     for (const id of ids) {
         app.switchGroup(id);
-        assert([id, "mixed"].includes(app.state().mode) || true);
         assertEquals(app.state().group, id, "practice cannot open " + id);
     }
 });
 
-Deno.test("the three practice formats share one topic", async () => {
+Deno.test("reading and both kinds of practice share one topic", async () => {
     const app = await bootApp();
-    app.switchMode("mixed");
+    app.switchMode("manual");
     app.switchGroup("aorist");
     app.switchMode("choose");
     assertEquals(app.state().group, "aorist", "Choose lost the topic");
@@ -136,12 +135,78 @@ Deno.test("the three practice formats share one topic", async () => {
     assert(app.el("manual-container").innerHTML.includes("Αόριστος"));
 });
 
-Deno.test("a topic without a format falls back to Mixed instead of an empty screen", async () => {
+Deno.test("a topic with nothing to type falls back to choosing, not an empty screen", async () => {
     const app = await bootApp();
     app.switchMode("write");
     app.switchGroup("conjunctions");          // sentences only, nothing to type
-    assertEquals(app.state().mode, "mixed");
+    assertEquals(app.state().mode, "choose");
     assert(app.practice().length > 0);
+});
+
+Deno.test("the explanation shows a Practise button for each exercise its topic has", async () => {
+    const app = await bootApp();
+    app.switchMode("manual");
+    for (const t of app.grammar().TOPICS) {
+        app.switchGroup(t.id);
+        const html = app.el("manual-container").innerHTML;
+        const offered = app.formatsFor(t.id);
+        assertEquals(html.includes('data-practise="choose"'), offered.includes("choose"), t.id + " choose button");
+        assertEquals(html.includes('data-practise="write"'), offered.includes("write"), t.id + " type button");
+    }
+    app.switchGroup("imperative");
+    const html = app.el("manual-container").innerHTML;
+    assert(html.includes("Practise \u2014 choose") && html.includes("Practise \u2014 type"),
+           "Commands should offer both");
+});
+
+Deno.test("Commands → Practise — type starts the verb game, and the back button returns", async () => {
+    const app = await bootApp();
+    app.switchSection("grammar");
+    app.switchGroup("imperative");
+    assertEquals(app.state().mode, "manual");
+    // a click on the "Practise — type" button inside the explanation
+    app.el("manual-container")._on.click({ target: { closest: () => ({ dataset: { practise: "write" } }) } });
+    assertEquals(app.state().mode, "write");
+    assertEquals(app.state().group, "imperative");
+    const q = app.practice().item;
+    assertEquals(q.kind, "write");
+    assertEquals(q.tense, "imperative", "Practise — type on Commands must ask imperatives");
+    assertEquals(app.el("btn-practise").style.display, "", "no way back to the explanation");
+
+    app.el("btn-practise")._on.click();
+    assertEquals(app.state().mode, "manual");
+    assertEquals(app.state().group, "imperative");
+    assertEquals(app.el("btn-practise").style.display, "none");
+});
+
+Deno.test("Grammar shows no tab row; Words keeps its own", async () => {
+    const app = await bootApp();
+    app.switchMode("manual");
+    assertEquals(app.el("tabs").children.length, 0);
+    app.switchMode("choose");
+    assertEquals(app.el("tabs").children.length, 0);
+    app.switchMode("match");
+    assertEquals(app.el("tabs").children.length, 3);
+});
+
+Deno.test("the topic menu leads with English", async () => {
+    const app = await bootApp();
+    app.switchMode("manual");
+    const groups = app.el("group-select").children;
+    assert(groups.length > 0);
+    for (const g of groups) {
+        assert(/^[A-Z]/.test(g.label), "area not English-first: " + g.label);
+        for (const o of g.children) assert(/^[A-Z]/.test(o.textContent), "topic not English-first: " + o.textContent);
+    }
+    assert(app.el("subtitle").textContent.startsWith("Past tense") || app.state().group !== "aorist");
+});
+
+Deno.test("an old sub-drill or All-topics choice lands on a real topic", async () => {
+    for (const stored of ["__all__", "aorist::Αόριστος — past", "nope"]) {
+        const app = await bootApp({ greek_mode: "choose", greek_topic: stored });
+        assert(app.grammar().TOPICS.some(t => t.id === app.state().group), stored + " → " + app.state().group);
+        assert(app.practice().length > 0, stored + " gave an empty round");
+    }
 });
 
 Deno.test("Type deals ten typed questions on a verb topic", async () => {
@@ -185,7 +250,7 @@ Deno.test("Choose on a verb topic asks for that tense and glosses the verb", asy
     const app = await bootApp();
     app.switchMode("choose");
     app.switchGroup("aorist");
-    assertEquals(app.state().section, "practice");
+    assertEquals(app.state().section, "grammar");
 
     const items = app.practice().items;
     assertEquals(items.length, 10);
@@ -204,7 +269,8 @@ Deno.test("a refresh comes back to the mode you were in", async () => {
     assertEquals(app.store.greek_mode, "choose");
 
     for (const m of MODES) {
-        const again = await bootApp({ greek_mode: m });
+        // on a topic that has both kinds of exercise, so nothing has to fall back
+        const again = await bootApp({ greek_mode: m, greek_topic: "aorist" });
         assertEquals(again.state().mode, m, "boot did not restore " + m);
         assertEquals(again.state().section, again.sectionOf(m));
     }
@@ -213,11 +279,11 @@ Deno.test("a refresh comes back to the mode you were in", async () => {
 Deno.test("the doors that used to exist still open something", async () => {
     // Fill, Conjugate, Choose, Dates and Drill were tabs once; a bookmark or a
     // remembered mode must not drop the person back on Match.
-    const cases = { fill: "mixed", drill: "choose", dates: "choose", pick: "choose", conj: "write" };
+    const cases = { mixed: "choose", fill: "choose", drill: "choose", dates: "choose", pick: "choose", conj: "write" };
     for (const [old, now] of Object.entries(cases)) {
-        const app = await bootApp({ greek_mode: old });
+        const app = await bootApp({ greek_mode: old, greek_topic: "aorist" });
         assertEquals(app.state().mode, now, "\"" + old + "\" should land on " + now);
-        assertEquals(app.state().section, "practice");
+        assertEquals(app.state().section, "grammar");
     }
     const dates = await bootApp({ greek_mode: "dates" });
     assertEquals(dates.state().group, "time-dates", "Dates should keep its questions");

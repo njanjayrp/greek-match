@@ -17,7 +17,7 @@ const TOPICS = [
     {
         id: "comparatives",
         title: "Παραθετικά",
-        en: "comparison",
+        en: "Comparison",
         blurb: "Comparing things: πιο, ο πιο, τόσο… όσο",
         area: "Ονόματα & αντωνυμίες",
         sentences: ["Σύγκριση"],
@@ -100,7 +100,7 @@ const TOPICS = [
     {
         id: "imperative",
         title: "Προστακτική",
-        en: "commands",
+        en: "Commands",
         blurb: "Telling someone to do something: γράψε, γράψτε, μη γράψεις",
         area: "Ρήματα",
         sentences: ["Προστακτική"],
@@ -243,7 +243,7 @@ const TOPICS = [
     {
         id: "adverbs",
         title: "Επιρρήματα",
-        en: "adverbs",
+        en: "Adverbs",
         blurb: "From adjective to adverb: καλός → καλά, and πιο καλά → καλύτερα",
         area: "Ονόματα & αντωνυμίες",
         sentences: ["Επιρρήματα"],
@@ -332,7 +332,7 @@ const TOPICS = [
     {
         id: "aorist",
         title: "Αόριστος",
-        en: "simple past",
+        en: "Past tense",
         blurb: "The simple past: one finished action — έγραψα, μίλησα, ήρθα",
         area: "Ρήματα",
         sentences: ["Αόριστος"],
@@ -472,7 +472,7 @@ const TOPICS = [
     {
         id: "future",
         title: "Μέλλοντας",
-        en: "future",
+        en: "Future tense",
         blurb: "θα + the same stem as the aorist: θα γράψω, θα μιλήσω, θα πάω",
         area: "Ρήματα",
         sentences: ["Μέλλοντας"],
@@ -584,7 +584,7 @@ const TOPICS = [
     {
         id: "subjunctive",
         title: "Υποτακτική",
-        en: "the να-form",
+        en: "The να-form (subjunctive)",
         blurb: "να + the same stem, after θέλω, πρέπει, μπορώ",
         area: "Ρήματα",
         sentences: ["Υποτακτική"],
@@ -657,7 +657,7 @@ const TOPICS = [
     {
         id: "diminutives",
         title: "Υποκοριστικά",
-        en: "diminutives",
+        en: "Diminutives (-άκι)",
         blurb: "The friendly -άκι: ουζάκι, μπιρίτσα, ταβερνούλα, Γιωργάκης",
         area: "Λεξιλόγιο",
         sentences: ["Υποκοριστικά"],
@@ -700,7 +700,7 @@ const TOPICS = [
     {
         id: "tenses",
         title: "Χρόνοι του ρήματος",
-        en: "all tenses together",
+        en: "All tenses together",
         blurb: "All four tenses in one round — the drill that mixes them.",
         area: "Ρήματα",
         sentences: [],
@@ -723,7 +723,7 @@ const TOPICS = [
     {
         id: "present",
         title: "Ενεστώτας",
-        en: "present",
+        en: "Present tense",
         blurb: "What is happening now and what happens as a rule.",
         area: "Ρήματα",
         sentences: [],
@@ -731,8 +731,7 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Ενεστώτας — the present</h2>
     <p class="manual-lead">What is happening now and what happens as a rule.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`,
         drills: [{ format: "choose", src: "js/conjchoice.js", global: "CONJCHOICE", subs: ["Ενεστώτας — present"] },
                   { format: "write", src: "js/conjtype.js", global: "CONJTYPE", subs: ["Ενεστώτας — present"] }]
@@ -740,7 +739,7 @@ const TOPICS = [
     {
         id: "imperfect",
         title: "Παρατατικός",
-        en: "imperfect",
+        en: "Past: was doing (imperfect)",
         blurb: "Was doing, used to do — the past seen as it ran, not as it finished.",
         area: "Ρήματα",
         sentences: ["Παρατατικός"],
@@ -748,8 +747,7 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Παρατατικός — the past that lasted</h2>
     <p class="manual-lead">Was doing, used to do — the past seen as it ran, not as it finished.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`,
         drills: [{ format: "choose", src: "js/conjchoice.js", global: "CONJCHOICE", subs: ["Παρατατικός — imperfect"] },
                   { format: "write", src: "js/conjtype.js", global: "CONJTYPE", subs: ["Παρατατικός — imperfect"] }]
@@ -757,7 +755,7 @@ const TOPICS = [
     {
         id: "passive",
         title: "Παθητική Φωνή",
-        en: "passive voice",
+        en: "Passive voice",
         blurb: "πλένομαι, χτενίζομαι, γράφτηκε — when the subject is on the receiving end.",
         area: "Ρήματα",
         sentences: ["Παθητική Φωνή"],
@@ -765,14 +763,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Παθητική Φωνή — the passive voice</h2>
     <p class="manual-lead">πλένομαι, χτενίζομαι, γράφτηκε — when the subject is on the receiving end.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "genitive",
         title: "Γενική",
-        en: "genitive",
+        en: "Genitive (of, whose)",
         blurb: "Whose, of what — the case that links two nouns.",
         area: "Ονόματα & αντωνυμίες",
         sentences: ["Γενική"],
@@ -780,14 +777,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Γενική — the genitive</h2>
     <p class="manual-lead">Whose, of what — the case that links two nouns.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "weak-pronouns",
         title: "Κλιτικά",
-        en: "weak pronouns",
+        en: "Short pronouns (μου, τον…)",
         blurb: "μου, σου, του, τον, την, το — the little words that stand in for a noun.",
         area: "Ονόματα & αντωνυμίες",
         sentences: ["Κλιτικά"],
@@ -795,14 +791,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Κλιτικά — the weak pronouns</h2>
     <p class="manual-lead">μου, σου, του, τον, την, το — the little words that stand in for a noun.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "prepositions",
         title: "Προθέσεις",
-        en: "prepositions",
+        en: "Prepositions",
         blurb: "σε, από, με, για, προς, μέχρι — and the accusative that follows them.",
         area: "Προτάσεις & σύνδεση",
         sentences: ["Prep: Airport"],
@@ -810,14 +805,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Προθέσεις — prepositions and their case</h2>
     <p class="manual-lead">σε, από, με, για, προς, μέχρι — and the accusative that follows them.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "conjunctions",
         title: "Σύνδεσμοι",
-        en: "linking words",
+        en: "Linking words",
         blurb: "ότι, να, που, αν, ώστε, επειδή — which linker belongs where.",
         area: "Προτάσεις & σύνδεση",
         sentences: ["Σύνδεσμοι"],
@@ -825,14 +819,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Σύνδεσμοι — linking two clauses</h2>
     <p class="manual-lead">ότι, να, που, αν, ώστε, επειδή — which linker belongs where.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "relative-clauses",
         title: "Αναφορικές Προτάσεις",
-        en: "relative clauses",
+        en: "Relative clauses (που)",
         blurb: "που and ο οποίος — the clause that describes a noun.",
         area: "Προτάσεις & σύνδεση",
         sentences: ["Αναφορικές Προτάσεις"],
@@ -840,14 +833,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Αναφορικές Προτάσεις — relative clauses</h2>
     <p class="manual-lead">που and ο οποίος — the clause that describes a noun.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "conditionals",
         title: "Υποθετικός Λόγος",
-        en: "if-sentences",
+        en: "If-sentences",
         blurb: "αν + what follows, from the real to the impossible.",
         area: "Προτάσεις & σύνδεση",
         sentences: ["Υποθετικός Λόγος"],
@@ -855,14 +847,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Υποθετικός Λόγος — if-sentences</h2>
     <p class="manual-lead">αν + what follows, from the real to the impossible.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "reported-speech",
         title: "Πλάγιος Λόγος",
-        en: "reported speech",
+        en: "Reported speech",
         blurb: "Turning what someone said into what you report they said.",
         area: "Προτάσεις & σύνδεση",
         sentences: ["Πλάγιος Λόγος"],
@@ -870,14 +861,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Πλάγιος Λόγος — reported speech</h2>
     <p class="manual-lead">Turning what someone said into what you report they said.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "word-formation",
         title: "Παραγωγή Λέξεων",
-        en: "word building",
+        en: "Word building",
         blurb: "Endings and joins that build new words: σχολείο → σχολικός, βόρειος + δυτικός → βορειοδυτικός.",
         area: "Λεξιλόγιο",
         sentences: ["Παραγωγή Λέξεων"],
@@ -1032,7 +1022,7 @@ const TOPICS = [
     {
         id: "idioms",
         title: "Ιδιωματισμοί",
-        en: "idioms",
+        en: "Idioms",
         blurb: "Phrases that do not add up from their words.",
         area: "Λεξιλόγιο",
         sentences: ["Ιδιωματισμοί"],
@@ -1040,14 +1030,13 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Ιδιωματισμοί — idioms</h2>
     <p class="manual-lead">Phrases that do not add up from their words.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`
     },
     {
         id: "time-dates",
         title: "Ώρα & ημερομηνίες",
-        en: "time & dates",
+        en: "Time & dates",
         blurb: "Telling the time, saying a date, an age, how long something lasts.",
         area: "Χρόνος",
         sentences: [],
@@ -1055,8 +1044,7 @@ const TOPICS = [
         manual: `<article class="manual">
     <h2>Ώρα & ημερομηνίες — clock, dates and numbers</h2>
     <p class="manual-lead">Telling the time, saying a date, an age, how long something lasts.</p>
-    <p class="manual-note">Το μάθημα δεν είναι γραμμένο ακόμα. Οι ασκήσεις δουλεύουν κανονικά —
-    διάλεξε <b>Practice</b> για αυτό το θέμα.</p>
+    <p class="manual-note">The explanation is not written yet, but the exercises work: use the <b>Practise</b> buttons.</p>
 </article>`,
         drills: [{ format: "choose", src: "js/datetime.js", global: "DATETIME" }]
     }
@@ -1091,21 +1079,21 @@ function byId(id) { return TOPICS.find(t => t.id === id) || TOPICS[0]; }
 // The areas, in the order the topics declare them — the <optgroup>s of both
 // the Grammar and the Practice dropdown come from here, so the two cannot drift.
 const AREA_EN = {
-    "Ρήματα":                "verbs",
-    "Ονόματα & αντωνυμίες":  "nouns & pronouns",
-    "Προτάσεις & σύνδεση":   "sentences & linking",
-    "Λεξιλόγιο":             "vocabulary",
-    "Χρόνος":                "time"
+    "Ρήματα":                "Verbs",
+    "Ονόματα & αντωνυμίες":  "Nouns & pronouns",
+    "Προτάσεις & σύνδεση":   "Sentences & linking",
+    "Λεξιλόγιο":             "Vocabulary",
+    "Χρόνος":                "Time"
 };
 function areas() {
     const out = [];
     for (const t of TOPICS) if (t.area && !out.includes(t.area)) out.push(t.area);
     return out;
 }
-// Both menus print the Greek term with its English, because the Greek term is
-// one of the things being learnt, not something to be assumed.
-function areaLabel(area) { return AREA_EN[area] ? area + " — " + AREA_EN[area] : area; }
-function topicLabel(t)   { return t.en ? t.title + " — " + t.en : t.title; }
+// The menu leads with the English, and keeps the Greek term in brackets: the
+// Greek is worth learning, but it is not something to find your way by.
+function areaLabel(area) { return AREA_EN[area] ? AREA_EN[area] + " (" + area + ")" : area; }
+function topicLabel(t)   { return t.en ? t.en + " (" + t.title + ")" : t.title; }
 
 // One dealable source of questions: a (module, sub-topic) pair. `subs` on an
 // exercise pins a module to part of itself, which is how one conjugation drill

@@ -764,11 +764,26 @@ body { color: var(--text); }
 }
 .btn-practise:hover { background: rgba(45, 108, 223, .08); }
 
-/* The lesson picker sits above the game, because it narrows all of it */
-/* Sits outside .game, so it has to hold the same column itself */
-.lesson-bar {
-    width: 100%; max-width: 640px; margin: 0 auto 10px;
+/* Above and below each explanation: where it is in the book, and its exercises */
+.manual-actions { margin: 4px 0 18px; }
+.manual-actions:last-child { margin: 22px 0 4px; }
+.manual-actions .btn-practise { margin: 8px 0 0; }
+.manual-book {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--muted, #6b7280);
 }
-.lesson-bar .mode-select {
-    width: 100%;
+
+/* During a round: the one way back to the explanation */
+.btn-back {
+    display: block;
+    margin: 14px auto 0;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--accent, #2d6cdf);
+    background: transparent;
+    border: none;
+    cursor: pointer;
 }
+.btn-back:hover { text-decoration: underline; }

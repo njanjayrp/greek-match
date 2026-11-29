@@ -28,7 +28,8 @@ function initApp(words) {
     // going back to whatever a "New Round" click last baked into the URL. The
     // list of modes comes from SECTIONS, so a new tab cannot be left out of it.
     let wanted = urlMode || localStorage.getItem("greek_mode");
-    if (LEGACY_MODE[wanted]) {
+    const renamed = !!LEGACY_MODE[wanted];
+    if (renamed) {
         if (LEGACY_TOPIC[wanted]) { try { localStorage.setItem("greek_topic", LEGACY_TOPIC[wanted]); } catch (e) { /* private mode */ } }
         wanted = LEGACY_MODE[wanted];
     }
@@ -37,12 +38,12 @@ function initApp(words) {
 
     // Build the dropdowns from the data
     window.PRACTICE.setSentences(allSentences);
-    lesson = localStorage.getItem("greek_lesson") || "__all__";
-    if (lesson !== "__all__" && !window.LESSONS.has(lesson)) lesson = "__all__";
-    window.PRACTICE.setLesson(lesson);
-    populateLessonSelect();
+    // The lesson filter is gone: the app always shows everything. A lesson
+    // remembered from before must not narrow it invisibly.
+    window.PRACTICE.setLesson(null);
     populateGroupSelect();
     group = resolveGroup();
+    fitFormat();
     document.getElementById("group-select").value = group;
 
     round = selectRound();
@@ -60,9 +61,13 @@ function initApp(words) {
         btn.addEventListener("click", () => switchSection(btn.dataset.section));
     }
     document.getElementById("group-select").addEventListener("change", e => switchGroup(e.target.value));
-    document.getElementById("lesson-select").addEventListener("change", e => switchLesson(e.target.value));
-    // One click from reading the rule to drilling it — the topic is already shared.
-    document.getElementById("btn-practise").addEventListener("click", () => switchSection("practice"));
+    // The explanation carries its own "Practise" buttons; one listener serves them all.
+    document.getElementById("manual-container").addEventListener("click", e => {
+        const b = e.target && e.target.closest ? e.target.closest("[data-practise]") : null;
+        if (b) switchMode(b.dataset.practise);
+    });
+    // and a practice round has one way back to the explanation
+    document.getElementById("btn-practise").addEventListener("click", () => switchMode("manual"));
     document.getElementById("typing-form").addEventListener("submit", submitTypingAnswer);
     document.getElementById("conj-form").addEventListener("submit", submitConjAnswer);
     document.getElementById("lang-gr").addEventListener("click", () => setLang("greek"));
@@ -74,10 +79,20 @@ function initApp(words) {
     }
     section = sectionOf(mode);
     BrowseMode.init(allWords);
+    // an old name for a mode ("mixed", "conj") is stored under its new one
+    if (renamed) rememberMode();
     applyMode();
     // grammar drills load on demand; redraw once they are in
-    window.GRAMMAR.load().then(() => { if (section === "grammar" || section === "practice") { populateGroupSelect(); applyMode(); } });
+    window.GRAMMAR.load().then(() => { if (section === "grammar") redrawTopics(); });
     window.ReadingMode.load().then(() => { if (mode === "read") { refreshReading(); } });
+}
+
+// The drill scripts arrive after boot. Rebuilding the menu resets what it
+// shows to its first entry, so the current topic is put back before redrawing.
+function redrawTopics() {
+    populateGroupSelect();
+    document.getElementById("group-select").value = group;
+    applyMode();
 }
 
 // The texts arrive after boot, so whatever is on screen is redrawn once they do.
@@ -93,19 +108,18 @@ const MARKED = "__marked__";
 
 const SECTIONS = {
     words:    [["match", "Match"], ["type", "Type"], ["browse", "Browse"]],
-    grammar:  [["manual", "Manual"]],
-    practice: [["mixed", "Mixed"], ["choose", "Choose"], ["write", "Type"]],
+    grammar:  [["manual", "Explanation"], ["choose", "Practise — choose"], ["write", "Practise — type"]],
     reading:  [["read", "Reading"]]
 };
 
-// Grammar holds the explanations, Practice the exercises, and both are indexed
-// by the same list of topics. The old doors — Fill, Conjugate, Choose, Dates,
-// Drill — were formats pretending to be topics; a remembered mode or a
-// bookmarked ?mode= still lands on what it meant.
-const LEGACY_MODE  = { fill: "mixed", drill: "choose", dates: "choose", pick: "choose", conj: "write" };
+// Grammar is one list of topics: open a topic, read it, and the buttons on the
+// page start its exercises — choosing or typing. There is no tab row and no
+// separate Practice section to find. Modes that used to exist (Mixed, Fill,
+// Conjugate, Dates, Drill) still land on what they meant.
+const LEGACY_MODE  = { mixed: "choose", fill: "choose", drill: "choose", dates: "choose", pick: "choose", conj: "write" };
 const LEGACY_TOPIC = { dates: "time-dates" };
 
-function isPractice(m) { return sectionOf(m) === "practice"; }
+function isPractice(m) { return m === "choose" || m === "write"; }
 
 function sectionOf(m) {
     return Object.keys(SECTIONS).find(s => SECTIONS[s].some(([id]) => id === m)) || "words";
@@ -114,16 +128,14 @@ function sectionOf(m) {
 function renderTabs() {
     const bar = document.getElementById("tabs");
     bar.innerHTML = "";
-    // One tab is not a choice — Grammar and Reading show no row at all.
-    if (bar.parentElement) bar.parentElement.style.display = SECTIONS[section].length > 1 ? "" : "none";
-    const offered = section === "practice" ? window.PRACTICE.formatsFor(group) : null;
-    for (const [id, label] of SECTIONS[section]) {
+    // Only Words has a tab row; Grammar moves by the buttons on its page.
+    const shown = section === "words";
+    if (bar.parentElement) bar.parentElement.style.display = shown ? "" : "none";
+    for (const [id, label] of shown ? SECTIONS[section] : []) {
         const b = document.createElement("button");
-        const off = offered && !offered.includes(id);
-        b.className = "tab" + (id === mode ? " active" : "") + (off ? " off" : "");
+        b.className = "tab" + (id === mode ? " active" : "");
         b.textContent = label;
-        b.disabled = !!off;
-        if (!off) b.addEventListener("click", () => switchMode(id));
+        b.addEventListener("click", () => switchMode(id));
         bar.appendChild(b);
     }
     for (const btn of document.querySelectorAll("#sections .section")) {
@@ -135,23 +147,27 @@ function switchSection(target) {
     if (target === section) return;
     section = target;
     if (section === "grammar") {
-        window.GRAMMAR.load().then(() => { populateGroupSelect(); applyMode(); });
+        window.GRAMMAR.load().then(redrawTopics);
     }
     switchMode(SECTIONS[section][0][0]);
 }
 
-// Manual and Reading have no "All" entry, so they fall back to their first one.
+// Grammar and Reading have no "All" entry, so they fall back to their first one.
 function defaultGroup() {
-    if (mode === "manual") {
-        const inLesson = topicsInLesson();
-        return inLesson.length ? inLesson[0].id : "";      // the lesson teaches no grammar
-    }
-    if (mode === "read") {
-        const only = lessonTexts();
-        const texts = window.ReadingMode.TEXTS().filter(t => !only || only.includes(t.id));
-        return (texts[0] || window.ReadingMode.TEXTS()[0] || {}).id || "__all__";
-    }
+    if (mode === "manual" || isPractice(mode)) return (window.GRAMMAR.TOPICS[0] || {}).id || "";
+    if (mode === "read") return (window.ReadingMode.TEXTS()[0] || {}).id || "__all__";
     return "__all__";
+}
+
+// A topic may not offer the exercise you were on (nothing to type for
+// linking words): take the other one, or the explanation if it has neither.
+function fitFormat() {
+    if (!isPractice(mode)) return;
+    const offered = window.PRACTICE.formatsFor(group).filter(isPractice);
+    if (offered.includes(mode)) return;
+    mode = offered[0] || "manual";
+    section = sectionOf(mode);
+    rememberMode();
 }
 
 // Grammar and Practice share one topic, so reading a rule and drilling it are
@@ -165,16 +181,15 @@ function topicKeyFor(m) {
 function resolveGroup() {
     let g = null;
     try { g = localStorage.getItem(topicKeyFor(mode)); } catch (e) { g = null; }
+    // a sub-drill remembered from the old menu ("aorist::Αόριστος — past") opens its topic
+    if (g && g.includes("::")) g = g.split("::")[0];
     return (g && groupExists(g)) ? g : defaultGroup();
 }
 
-// The grammar topics, grouped by area — the same markup for both dropdowns.
-// In Practice each topic is followed by its own sub-drills, so you can take
-// just the clock, just the months, just the aorist, instead of the whole topic.
-function appendTopicOptions(select, withSubs) {
-    const visible = topicsInLesson();
+// The grammar topics, grouped by area, English first.
+function appendTopicOptions(select) {
     for (const area of window.GRAMMAR.areas()) {
-        const inArea = visible.filter(x => x.area === area);
+        const inArea = window.GRAMMAR.TOPICS.filter(x => x.area === area);
         if (!inArea.length) continue;
         const parent = document.createElement("optgroup");
         parent.label = window.GRAMMAR.areaLabel(area);
@@ -183,90 +198,22 @@ function appendTopicOptions(select, withSubs) {
             opt.value = t.id;
             opt.textContent = window.GRAMMAR.topicLabel(t);
             parent.appendChild(opt);
-            if (!withSubs) continue;
-            for (const sub of subsOf(t.id)) {
-                const o = document.createElement("option");
-                o.value = t.id + "::" + sub;
-                o.textContent = "\u2003\u21b3 " + sub;
-                parent.appendChild(o);
-            }
         }
         select.appendChild(parent);
     }
 }
 
-// Every separately drillable part of a topic, named once. A tense is served by
-// both a tapping and a typing drill; the tab row picks which, not the menu.
-function subsOf(topicId) {
-    const seen = [];
-    for (const s of window.GRAMMAR.streams(topicId, null)) {
-        if (!seen.includes(s.sub)) seen.push(s.sub);
-    }
-    return seen.length > 1 ? seen : [];
-}
-
-function populateLessonSelect() {
-    const select = document.getElementById("lesson-select");
-    select.innerHTML = "";
-    const all = document.createElement("option");
-    all.value = "__all__";
-    all.textContent = "All lessons";
-    select.appendChild(all);
-    for (const l of window.LESSONS.all()) {
-        const opt = document.createElement("option");
-        opt.value = String(l.n);
-        opt.textContent = "Μάθημα " + l.n + " — " + l.gr + " · " + l.en;
-        select.appendChild(opt);
-    }
-    select.value = lesson;
-}
-
-// Picking a Μάθημα narrows every section at once; "All lessons" restores them.
-function switchLesson(target) {
-    lesson = target || "__all__";
-    try { localStorage.setItem("greek_lesson", lesson); } catch (e) { /* private mode */ }
-    window.PRACTICE.setLesson(lesson);
-    populateGroupSelect();
-    if (!groupExists(group)) group = defaultGroup();
-    document.getElementById("group-select").value = group;
-    if (isPractice(mode) && !window.PRACTICE.formatsFor(group).includes(mode)) {
-        const offered = window.PRACTICE.formatsFor(group);
-        if (offered.length) { mode = offered[0]; rememberMode(); }
-    }
-    round = selectRound();
-    applyMode();
-}
-
-// The topics, texts and word groups this lesson taught — null means no filter.
-function lessonTopics() { return lesson === "__all__" ? null : (window.LESSONS.topicsOf(lesson) || []); }
-function lessonTexts()  { return lesson === "__all__" ? null : (window.LESSONS.textsOf(lesson)  || []); }
-function lessonWords()  { return lesson === "__all__" ? null : (window.LESSONS.wordsOf(lesson)  || []); }
-
-function topicsInLesson() {
-    const only = lessonTopics();
-    return window.GRAMMAR.TOPICS.filter(t => !only || only.includes(t.id));
-}
-
 function populateGroupSelect() {
     const select = document.getElementById("group-select");
     select.innerHTML = "";
-    if (mode === "manual") {
+    if (mode === "manual" || isPractice(mode)) {
         appendTopicOptions(select);
-        return;
-    }
-    if (isPractice(mode)) {
-        const allOpt = document.createElement("option");
-        allOpt.value = "__all__";
-        allOpt.textContent = "All topics";
-        select.appendChild(allOpt);
-        appendTopicOptions(select, true);
         return;
     }
     if (mode === "read") {
         // Grouped, so the list stays short to scan as more texts arrive
-        const onlyTexts = lessonTexts();
         let current = null, parent = select;
-        for (const t of window.ReadingMode.TEXTS().filter(t => !onlyTexts || onlyTexts.includes(t.id))) {
+        for (const t of window.ReadingMode.TEXTS()) {
             if (t.group && t.group !== current) {
                 current = t.group;
                 parent = document.createElement("optgroup");
@@ -292,9 +239,7 @@ function populateGroupSelect() {
         select.appendChild(marked);
     }
 
-    const onlyWords = lessonWords();
-    const items = [...new Set(allWords.map(w => w.group).filter(Boolean))]
-        .filter(g => !onlyWords || onlyWords.includes(g)).sort();
+    const items = [...new Set(allWords.map(w => w.group).filter(Boolean))].sort();
     for (const g of items) {
         const opt = document.createElement("option");
         opt.value = g;
@@ -307,26 +252,18 @@ function populateGroupSelect() {
 // different sources, so one renderer per answer format serves all of them.
 
 function groupExists(g) {
-    if (g === "__all__") return mode !== "manual" && mode !== "read";
-    if (g === MARKED) return !isPractice(mode) && mode !== "manual" && allWords.some(w => w.marked);
-    if (mode === "manual" || isPractice(mode)) {
-        const { id, sub } = window.PRACTICE.split(g);
-        if (!topicsInLesson().some(t => t.id === id)) return false;
-        return !sub || (mode !== "manual" && subsOf(id).includes(sub));
-    }
-    if (mode === "read") {
-        const only = lessonTexts();
-        return window.ReadingMode.TEXTS().some(t => t.id === g) && (!only || only.includes(g));
-    }
-    const onlyWords = lessonWords();
-    return allWords.some(w => w.group === g) && (!onlyWords || onlyWords.includes(g));
+    const topicMode = mode === "manual" || isPractice(mode);
+    if (g === "__all__") return !topicMode && mode !== "read";
+    if (g === MARKED) return !topicMode && mode !== "read" && allWords.some(w => w.marked);
+    if (topicMode) return window.GRAMMAR.TOPICS.some(t => t.id === g);
+    if (mode === "read") return window.ReadingMode.TEXTS().some(t => t.id === g);
+    return allWords.some(w => w.group === g);
 }
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
 function modePool() {
-    const onlyWords = lessonWords();
-    const base = onlyWords ? allWords.filter(w => onlyWords.includes(w.group)) : allWords;
+    const base = allWords;
     if (group === MARKED) return base.filter(w => w.marked);
     if (group === "__all__") return base;
     return base.filter(w => w.group === group);
@@ -412,7 +349,6 @@ function selectWordRound() {
 
 let mode    = "match";
 let section = "words";
-let lesson  = "__all__";      // which Μάθημα the whole app is narrowed to
 let group   = "__all__";
 let lang    = "greek";
 let checked = false;
@@ -433,23 +369,20 @@ function updateSubtitle() {
     const subtitles = {
         match:  { greek: "Tap or drag the Greek word to its English meaning",        english: "Tap or drag the English word to its Greek meaning" },
         type:   { greek: "Type the Greek translation",                               english: "Type the English translation" },
-        mixed:  { greek: "Everything this topic has \u2014 tap or type",                 english: "Everything this topic has \u2014 tap or type" },
-        choose: { greek: "Tap the right form",                                       english: "Tap the right form" },
-        write:  { greek: "Write the form",                                           english: "Write the form" },
+        choose: { greek: "Tap the right answer",                                     english: "Tap the right answer" },
+        write:  { greek: "Type the answer",                                          english: "Type the answer" },
         browse: { greek: "Look a word up \u2014 verbs show how they change",           english: "Look a word up \u2014 verbs show how they change" },
-        manual: { greek: "Read the rule, then practise it",                          english: "Read the rule, then practise it" },
+        manual: { greek: "Read the explanation, then practise it",                   english: "Read the explanation, then practise it" },
         read:   { greek: "Read the text \u2014 the English sits under each paragraph",   english: "Read the text \u2014 the English sits under each paragraph" }
     };
     // A topic names itself in the subtitle, so the dropdown is not the only clue
-    const { id: topicId, sub } = window.PRACTICE.split(group);
-    const topic = (mode === "manual" || isPractice(mode)) && group !== "__all__"
-        ? window.GRAMMAR.TOPICS.find(t => t.id === topicId) : null;
+    const topic = (mode === "manual" || isPractice(mode))
+        ? window.GRAMMAR.TOPICS.find(t => t.id === group) : null;
     const base = subtitles[mode][lang];
-    const line = !topic ? base
-               : sub ? topic.title + " \u00b7 " + sub
-               : topic.title + " \u2014 " + topic.blurb;
     document.getElementById("subtitle").textContent =
-        lesson === "__all__" ? line : window.LESSONS.label(lesson) + " \u00b7 " + line;
+        !topic ? base
+        : isPractice(mode) ? window.GRAMMAR.topicLabel(topic) + " \u00b7 " + base
+        : window.GRAMMAR.topicLabel(topic) + " \u2014 " + topic.blurb;
 }
 
 // ── Match game ──────────────────────────────────────────────────────────────
@@ -750,15 +683,23 @@ function updateWeights(wrongGreekWords) {
 
 function renderManual() {
     const box = document.getElementById("manual-container");
-    const inLesson = topicsInLesson();
-    if (!inLesson.length) {
-        box.innerHTML = '<article class="manual"><h2>' + window.LESSONS.label(lesson) + "</h2>" +
-            '<p class="manual-lead">This lesson teaches no new grammar — it is vocabulary and reading. ' +
-            "Its text is in <b>Reading</b>.</p></article>";
-        return;
-    }
-    const topic = inLesson.find(t => t.id === group) || inLesson[0];
-    box.innerHTML = topic.manual;
+    const topic = window.GRAMMAR.TOPICS.find(t => t.id === group) || window.GRAMMAR.TOPICS[0];
+    // The way to the exercises sits above the explanation and again below it,
+    // so it is never a scroll away.
+    box.innerHTML = practiseBar(topic, true) + topic.manual + practiseBar(topic, false);
+}
+
+// "Practise — choose" / "Practise — type", only the ones this topic has, and
+// on top the book lessons that teach it.
+function practiseBar(topic, withBook) {
+    const offered = window.PRACTICE.formatsFor(topic.id);
+    const button = (format, label) => offered.includes(format)
+        ? '<button type="button" class="btn-practise" data-practise="' + format + '">' + label + "</button>" : "";
+    const buttons = button("choose", "Practise \u2014 choose") + button("write", "Practise \u2014 type");
+    const lessons = withBook
+        ? window.LESSONS.all().filter(l => l.topics.includes(topic.id)).map(l => "lesson " + l.n) : [];
+    const book = lessons.length ? '<p class="manual-book">In the book: ' + lessons.join(", ") + "</p>" : "";
+    return buttons || book ? '<div class="manual-actions">' + book + buttons + "</div>" : "";
 }
 
 function applyMode() {
@@ -777,8 +718,8 @@ function applyMode() {
     document.getElementById("browse-search").style.display    = mode === "browse" ? "" : "none";
     document.querySelector(".actions").style.display =
         (["browse", "manual", "read"].includes(mode)) ? "none" : "";
-    document.getElementById("btn-practise").style.display =
-        (mode === "manual" && topicsInLesson().length) ? "" : "none";
+    // during a round, the one way back to the explanation
+    document.getElementById("btn-practise").style.display = isPractice(mode) ? "" : "none";
 
     renderTabs();
     // The toggle only means something where a question can be asked either way
@@ -825,11 +766,7 @@ function switchGroup(target) {
     if (target === group) return;
     group = target;
     try { localStorage.setItem(topicKeyFor(mode), group); } catch (e) { /* private mode */ }
-    // A topic may not offer the format you are on; Mixed always works.
-    if (isPractice(mode) && !window.PRACTICE.formatsFor(group).includes(mode)) {
-        mode = "mixed";
-        rememberMode();
-    }
+    fitFormat();
     round = selectRound();
     applyMode();
 }
@@ -1144,7 +1081,7 @@ function showConjQuestion() {
     input.value = "";
     input.disabled = false;
     input.lang = "el";
-    input.placeholder = "γράψε τη μορφή…";
+    input.placeholder = "Type the Greek form…";
     const fb = document.getElementById("conj-feedback");
     fb.textContent = ""; fb.className = "";
     document.getElementById("conj-submit").textContent = "Check";
@@ -1239,7 +1176,7 @@ function buildPractice() {
         document.getElementById("dates-topic").textContent    = "";
         document.getElementById("dates-sub").textContent      = "";
         document.getElementById("dates-prompt-text").textContent =
-            "No exercises for this topic yet \u2014 read it in Grammar.";
+            "No exercises for this topic yet.";
         document.getElementById("dates-gloss").textContent  = "";
         document.getElementById("dates-options").innerHTML  = "";
         return;
@@ -1279,6 +1216,10 @@ function showPracticeItem() {
         showDatesQuestion();
         document.getElementById("dates-progress").textContent = practiceProgress();
     }
+    // The header names the topic in English, whatever source the question came from
+    const label = window.GRAMMAR.topicLabel(window.GRAMMAR.byId(group));
+    document.getElementById("fill-topic").textContent  = label;
+    document.getElementById("dates-topic").textContent = label;
 }
 
 function advancePractice() {
