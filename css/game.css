@@ -335,15 +335,16 @@ button:active { transform: scale(0.97); }
 }
 .header-left { display: flex; gap: 6px; align-items: center; min-width: 0; flex: 1; }
 .mode-select {
-    font-size: 13px; font-weight: 600; padding: 7px 28px 7px 12px;
+    font-size: 13px; font-weight: 600; padding: 7px 38px 7px 12px;
     border: 1.5px solid var(--border); border-radius: 7px; background: var(--surface);
     color: var(--text); cursor: pointer; font-family: inherit;
     -webkit-appearance: none; appearance: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23777f8c' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-    background-repeat: no-repeat; background-position: right 9px center; background-size: 10px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%232d6cdf' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 13px;
 }
 .mode-select { max-width: 100%; text-overflow: ellipsis; }
 .mode-select:focus { outline: none; border-color: var(--accent); }
+.mode-select:hover:not(:disabled) { border-color: var(--accent); }
 .mode-select:disabled {
     cursor: not-allowed;
     color: var(--muted);
@@ -533,7 +534,9 @@ button:active { transform: scale(0.97); }
 /* Native controls default to a light look; follow the palette instead. */
 :root { color-scheme: light dark; }
 .mode-select, #browse-search, #typing-input, #conj-input {
-    background: var(--surface);
+    /* background-color, not background: the shorthand would wipe the
+       dropdown's arrow, and then nobody can tell the menu opens */
+    background-color: var(--surface);
     color: var(--text);
 }
 body { color: var(--text); }
