@@ -6382,5 +6382,11 @@
         "english": "to need",
         "group": "Everyday verbs",
         "marked": false
+    },
+    {
+        "greek": "συνδυάζω (συνδυάσω)",
+        "english": "to combine",
+        "group": "Daily life & school",
+        "marked": true
     }
 ]
