@@ -282,10 +282,13 @@ function selectWordRound() {
     const exposure = JSON.parse(localStorage.getItem("greek_exposure") || "{}");
 
     const pool     = modePool();
-    // In Marked mode, user explicitly chose what to review — don't filter out "mastered"
-    // (after enough repetitions, the entire marked pool was getting excluded and only ~15
-    // recently-marked words kept cycling).
-    let active     = group === MARKED ? pool.slice() : pool.filter(w => !mastered.has(w.greek));
+    // When you pick the pool yourself — ★ Marked or a named group — every word in
+    // it is dealt, "mastered" ones included. Leaving them out made a group you
+    // know well spin round the same dozen words and never show the rest (10
+    // rounds of Connectors & logic with 50 of 62 mastered showed 12 words).
+    // Only "All groups" sets mastered words aside.
+    const chosen   = group !== "__all__";
+    let active     = chosen ? pool.slice() : pool.filter(w => !mastered.has(w.greek));
     if (active.length < 6) active = pool.slice();
 
     // Hold back as many past rounds as the pool can afford, instead of a fixed
@@ -308,8 +311,8 @@ function selectWordRound() {
     const allCount = allWords.length;
     const idxByGreek = new Map(allWords.map((w, i) => [w.greek, i]));
     function newnessBonus(w) {
-        // In Marked mode the user has explicitly chosen the pool — no position-based boost
-        if (group === MARKED) return 1;
+        // In a pool you chose yourself, no position-based boost
+        if (chosen) return 1;
         if (weights[w.greek] || streaks[w.greek]) return 1;
         const fromEnd = allCount - 1 - (idxByGreek.get(w.greek) ?? 0);
         if (fromEnd >= 60) return 1;
@@ -335,7 +338,8 @@ function selectWordRound() {
 
     const picked = new Set();
     const round  = [];
-    const weightedCount = group === MARKED ? 0 : 6;
+    // a chosen group still brings back the words you got wrong, two per round
+    const weightedCount = group === MARKED ? 0 : chosen ? 2 : 6;
     for (let i = 0; i < weightedCount; i++) {
         const w = weightedPick(eligible, picked) || weightedPick(fallback, picked);
         if (w) { round.push(w); picked.add(w.greek); }

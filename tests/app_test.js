@@ -295,3 +295,32 @@ Deno.test("an unknown stored mode falls back to Match, not to a drill", async ()
         assertEquals(app.state().mode, "match", "stored \"" + junk + "\"");
     }
 });
+
+Deno.test("a chosen word group deals all its words, mastered ones too", async () => {
+    // 10 rounds of Connectors & logic with 50 of its 62 words mastered used to
+    // show the same 12 words over and over
+    const G = "Connectors & logic";
+    const probe = await bootApp();
+    const group = probe.modePool().filter(w => w.group === G).map(w => w.greek);
+    const app = await bootApp({ greek_mastered: JSON.stringify(group.slice(0, group.length - 12)) });
+    app.switchMode("match");
+    app.switchGroup(G);
+    const seen = new Set();
+    for (let r = 0; r < 10; r++) {
+        const round = app.selectRound().map(w => w.greek);
+        round.forEach(g => seen.add(g));
+        app.store.greek_seen = JSON.stringify([round, ...JSON.parse(app.store.greek_seen || "[]")].slice(0, 30));
+    }
+    assert(seen.size >= 45, `10 rounds showed only ${seen.size} of ${group.length} words`);
+});
+
+Deno.test("All groups still sets mastered words aside", async () => {
+    const probe = await bootApp();
+    const all = probe.modePool().map(w => w.greek);
+    const mastered = all.slice(0, all.length - 30);
+    const app = await bootApp({ greek_mastered: JSON.stringify(mastered) });
+    app.switchMode("match");
+    const m = new Set(mastered);
+    for (let r = 0; r < 5; r++)
+        assert(app.selectRound().every(w => !m.has(w.greek)), "a mastered word came up under All groups");
+});
