@@ -7,7 +7,7 @@
     },
     {
         "greek": "ο οικοδόμος",
-        "english": "builder / construction worker",
+        "english": "builder",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -31,13 +31,13 @@
     },
     {
         "greek": "το διαμέρισμα",
-        "english": "apartment / flat",
+        "english": "apartment",
         "group": "Home, buildings & rooms",
         "marked": false
     },
     {
         "greek": "το οροφοδιαμέρισμα",
-        "english": "penthouse / top-floor flat",
+        "english": "top-floor flat",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -49,7 +49,7 @@
     },
     {
         "greek": "το εξοχικό σπίτι",
-        "english": "country / holiday house",
+        "english": "holiday house",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -73,7 +73,7 @@
     },
     {
         "greek": "ευάερος",
-        "english": "airy / well-ventilated",
+        "english": "airy",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -85,7 +85,7 @@
     },
     {
         "greek": "φωτεινός",
-        "english": "bright / well-lit",
+        "english": "bright",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -121,7 +121,7 @@
     },
     {
         "greek": "η άνοδος",
-        "english": "ascent / rise",
+        "english": "ascent",
         "group": "Feminine nouns in -ος",
         "marked": false
     },
@@ -133,7 +133,7 @@
     },
     {
         "greek": "η λεωφόρος",
-        "english": "avenue / boulevard",
+        "english": "avenue",
         "group": "Feminine nouns in -ος",
         "marked": false
     },
@@ -145,7 +145,7 @@
     },
     {
         "greek": "η νόσος",
-        "english": "disease / illness",
+        "english": "disease",
         "group": "Feminine nouns in -ος",
         "marked": false
     },
@@ -169,7 +169,7 @@
     },
     {
         "greek": "γυρίζω (γυρίσω)",
-        "english": "to return",
+        "english": "to come back",
         "group": "City transport",
         "marked": false
     },
@@ -271,7 +271,7 @@
     },
     {
         "greek": "το φθινόπωρο",
-        "english": "autumn / fall",
+        "english": "autumn",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
@@ -283,13 +283,13 @@
     },
     {
         "greek": "η βροχή / βρέχει",
-        "english": "rain / it is raining",
+        "english": "rain (it's raining)",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
     {
         "greek": "το χιόνι / χιονίζει",
-        "english": "snow / it is snowing",
+        "english": "snow (it's snowing)",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
@@ -307,7 +307,7 @@
     },
     {
         "greek": "κάνει ζέστη",
-        "english": "it is hot / warm",
+        "english": "it is hot",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
@@ -373,13 +373,13 @@
     },
     {
         "greek": "μελετάω (μελετήσω)",
-        "english": "to study / to research",
+        "english": "to study",
         "group": "Daily life & school",
         "marked": false
     },
     {
         "greek": "περνάω (περάσω)",
-        "english": "to pass / to drop by",
+        "english": "to pass",
         "group": "City transport",
         "marked": false
     },
@@ -397,7 +397,7 @@
     },
     {
         "greek": "πονάω (πονέσω)",
-        "english": "to hurt / to be in pain",
+        "english": "to hurt",
         "group": "Feelings & emotions",
         "marked": false
     },
@@ -415,7 +415,7 @@
     },
     {
         "greek": "το κυλικείο",
-        "english": "canteen / school cafeteria",
+        "english": "canteen",
         "group": "Commerce & shopping",
         "marked": false
     },
@@ -451,13 +451,13 @@
     },
     {
         "greek": "καλούτσικα",
-        "english": "so-so / not bad",
+        "english": "so-so",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "λέγομαι (λεχθώ)",
-        "english": "I am called / my name is",
+        "english": "to be called",
         "group": "Social & communication",
         "marked": false
     },
@@ -511,7 +511,7 @@
     },
     {
         "greek": "το λούτρινο",
-        "english": "plush toy / stuffed animal",
+        "english": "stuffed toy",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -541,13 +541,13 @@
     },
     {
         "greek": "ο φοιτητής / η φοιτήτρια",
-        "english": "university student (male / female)",
+        "english": "university student",
         "group": "Daily life & school",
         "marked": false
     },
     {
         "greek": "η πλατεία",
-        "english": "square / plaza",
+        "english": "square",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
@@ -559,7 +559,7 @@
     },
     {
         "greek": "επίσης",
-        "english": "also / as well",
+        "english": "also",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -607,7 +607,7 @@
     },
     {
         "greek": "η σειρά",
-        "english": "turn / queue / series",
+        "english": "turn (it's my turn)",
         "group": "Commerce & shopping",
         "marked": true
     },
@@ -619,19 +619,19 @@
     },
     {
         "greek": "η γεύση",
-        "english": "taste / flavour",
+        "english": "taste",
         "group": "Kitchen & cooking",
         "marked": false
     },
     {
         "greek": "φυσικά / βέβαια",
-        "english": "naturally / of course",
+        "english": "of course",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "μάλιστα",
-        "english": "indeed / certainly / of course",
+        "english": "indeed",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -697,13 +697,13 @@
     },
     {
         "greek": "περίπου",
-        "english": "approximately / about",
+        "english": "approximately",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "μερικοί / μερικές / μερικά",
-        "english": "some / a few",
+        "english": "some",
         "group": "Adjectives & qualities",
         "marked": false
     },
@@ -721,13 +721,13 @@
     },
     {
         "greek": "απέναντι",
-        "english": "opposite / across the road",
+        "english": "opposite",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
     {
         "greek": "καταπληκτικά",
-        "english": "fantastically / amazingly",
+        "english": "amazingly",
         "group": "Adjectives & qualities",
         "marked": false
     },
@@ -787,13 +787,13 @@
     },
     {
         "greek": "κρατώ (κρατήσω)",
-        "english": "to hold / to keep / to last",
+        "english": "to hold",
         "group": "Everyday verbs",
         "marked": false
     },
     {
         "greek": "ξεραίνω (ξεράνω)",
-        "english": "to dry out / wither",
+        "english": "to dry out",
         "group": "Nature, weather & outdoors",
         "marked": false
     },
@@ -805,7 +805,7 @@
     },
     {
         "greek": "λεπτός",
-        "english": "thin / slim",
+        "english": "slim",
         "group": "Adjectives & qualities",
         "marked": false
     },
@@ -859,7 +859,7 @@
     },
     {
         "greek": "το τέρμα",
-        "english": "end / terminal",
+        "english": "terminus (last stop)",
         "group": "City transport",
         "marked": false
     },
@@ -883,7 +883,7 @@
     },
     {
         "greek": "αργά",
-        "english": "slowly / late",
+        "english": "slowly",
         "group": "Time & frequency",
         "marked": false
     },
@@ -901,37 +901,37 @@
     },
     {
         "greek": "ετοιμάζομαι (ετοιμαστώ)",
-        "english": "to get ready / to prepare",
+        "english": "to get ready",
         "group": "Daily life & school",
         "marked": false
     },
     {
         "greek": "ξεκινάω (ξεκινήσω)",
-        "english": "to start / to set off",
+        "english": "to set off",
         "group": "Time & frequency",
         "marked": false
     },
     {
         "greek": "διάλειμμα",
-        "english": "break / interval",
+        "english": "break (between classes)",
         "group": "Daily life & school",
         "marked": false
     },
     {
         "greek": "κοιτάω (κοιτάξω)",
-        "english": "to look / to watch",
+        "english": "to look",
         "group": "Everyday verbs",
         "marked": false
     },
     {
         "greek": "κανονίζω (κανονίσω)",
-        "english": "to arrange / to organise",
+        "english": "to arrange",
         "group": "Social & communication",
         "marked": false
     },
     {
         "greek": "το βαγόνι",
-        "english": "train carriage / wagon",
+        "english": "train carriage",
         "group": "City transport",
         "marked": false
     },
@@ -949,7 +949,7 @@
     },
     {
         "greek": "το μετρό",
-        "english": "metro / underground",
+        "english": "metro",
         "group": "City transport",
         "marked": false
     },
@@ -967,7 +967,7 @@
     },
     {
         "greek": "η στάση",
-        "english": "stop (bus/tram stop)",
+        "english": "bus stop",
         "group": "City transport",
         "marked": false
     },
@@ -979,13 +979,13 @@
     },
     {
         "greek": "ο ηλεκτρικός",
-        "english": "electric railway / metro (old Athens term)",
+        "english": "Athens electric railway (line 1)",
         "group": "City transport",
         "marked": false
     },
     {
         "greek": "όμως",
-        "english": "however / but",
+        "english": "however",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -997,19 +997,19 @@
     },
     {
         "greek": "καθόλου",
-        "english": "at all / not at all",
+        "english": "at all",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "οπότε",
-        "english": "so / whenever",
+        "english": "so (as a result)",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "καλή συνέχεια",
-        "english": "have a good continuation / carry on well",
+        "english": "enjoy the rest of your day",
         "group": "Social & communication",
         "marked": false
     },
@@ -1021,13 +1021,13 @@
     },
     {
         "greek": "μεταπτυχιακό",
-        "english": "postgraduate degree / masters",
+        "english": "master's degree",
         "group": "Daily life & school",
         "marked": false
     },
     {
         "greek": "συζητάω (συζητήσω)",
-        "english": "to chat / to discuss",
+        "english": "to discuss",
         "group": "Social & communication",
         "marked": false
     },
@@ -1039,31 +1039,31 @@
     },
     {
         "greek": "η διακοπή / οι διακοπές",
-        "english": "break / holidays",
+        "english": "interruption (pl. holidays)",
         "group": "Free time, film & arts",
         "marked": false
     },
     {
         "greek": "το όνειρο / τα όνειρα",
-        "english": "dream / dreams",
+        "english": "dream",
         "group": "Feelings & emotions",
         "marked": false
     },
     {
         "greek": "ο υπάλληλος",
-        "english": "employee / clerk",
+        "english": "employee",
         "group": "People & relationships",
         "marked": false
     },
     {
         "greek": "κλείνω (κλείσω)",
-        "english": "to close / to book",
+        "english": "to close",
         "group": "Travel & airport",
         "marked": false
     },
     {
         "greek": "σύντομη",
-        "english": "brief / short",
+        "english": "brief",
         "group": "Adjectives & qualities",
         "marked": false
     },
@@ -1081,19 +1081,19 @@
     },
     {
         "greek": "η θέση",
-        "english": "seat / position",
+        "english": "seat",
         "group": "City transport",
         "marked": false
     },
     {
         "greek": "πατάω (πατήσω)",
-        "english": "to step on / to press",
+        "english": "to step on",
         "group": "Everyday verbs",
         "marked": false
     },
     {
         "greek": "ο ελεγκτής",
-        "english": "inspector / controller",
+        "english": "ticket inspector",
         "group": "City transport",
         "marked": false
     },
@@ -1231,7 +1231,7 @@
     },
     {
         "greek": "πετάω (πετάξω)",
-        "english": "to throw / to fly",
+        "english": "to throw",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -1303,7 +1303,7 @@
     },
     {
         "greek": "άρα",
-        "english": "so",
+        "english": "therefore",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -1393,7 +1393,7 @@
     },
     {
         "greek": "αφού",
-        "english": "after / since / given that",
+        "english": "since (because)",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -1417,7 +1417,7 @@
     },
     {
         "greek": "καθώς",
-        "english": "as / while",
+        "english": "while",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -1435,13 +1435,13 @@
     },
     {
         "greek": "παρόλο που",
-        "english": "even though / despite the fact that",
+        "english": "even though",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "ενώ",
-        "english": "while / whereas (contrastive)",
+        "english": "whereas",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -1453,7 +1453,7 @@
     },
     {
         "greek": "ώστε",
-        "english": "so that / with the result that",
+        "english": "so that",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -1501,7 +1501,7 @@
     },
     {
         "greek": "νομίζω (νομίσω)",
-        "english": "to think",
+        "english": "to reckon",
         "group": "Feelings & emotions",
         "marked": false
     },
@@ -1591,7 +1591,7 @@
     },
     {
         "greek": "καλύτερα",
-        "english": "better",
+        "english": "better (adverb)",
         "group": "Adjectives & qualities",
         "marked": false
     },
@@ -1651,7 +1651,7 @@
     },
     {
         "greek": "χτυπώ (χτυπήσω)",
-        "english": "to hit / to knock / to ring (a bell)",
+        "english": "to knock",
         "group": "Feelings & emotions",
         "marked": false
     },
@@ -1789,7 +1789,7 @@
     },
     {
         "greek": "ο πίνακας",
-        "english": "table (chart) / board",
+        "english": "board (chart)",
         "group": "Commerce & shopping",
         "marked": false
     },
@@ -2101,7 +2101,7 @@
     },
     {
         "greek": "βάζω (βάλω)",
-        "english": "I put",
+        "english": "to put",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -2119,7 +2119,7 @@
     },
     {
         "greek": "έβαλα",
-        "english": "I put",
+        "english": "I put (past)",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -2623,25 +2623,25 @@
     },
     {
         "greek": "πόσος",
-        "english": "how much / how many",
+        "english": "how much",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "πολύς",
-        "english": "much / many",
+        "english": "much",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "αρκετός",
-        "english": "enough / several",
+        "english": "enough",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "λίγος",
-        "english": "a little / few",
+        "english": "a little",
         "group": "Adjectives & qualities",
         "marked": false
     },
@@ -2755,7 +2755,7 @@
     },
     {
         "greek": "εξάλλου",
-        "english": "besides / moreover",
+        "english": "besides",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -2773,7 +2773,7 @@
     },
     {
         "greek": "η μετακίνηση",
-        "english": "move / commute",
+        "english": "commute",
         "group": "City transport",
         "marked": false
     },
@@ -2785,25 +2785,25 @@
     },
     {
         "greek": "ευγενικός",
-        "english": "kind / polite",
+        "english": "polite",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "έως",
-        "english": "until",
+        "english": "up to (formal until)",
         "group": "Time & frequency",
         "marked": false
     },
     {
         "greek": "ως",
-        "english": "as",
+        "english": "in the capacity of",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "σαν",
-        "english": "like / as",
+        "english": "like",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -2815,25 +2815,25 @@
     },
     {
         "greek": "η αφετηρία",
-        "english": "starting point / bus terminus",
+        "english": "starting point",
         "group": "City transport",
         "marked": false
     },
     {
         "greek": "η διαδρομή",
-        "english": "route / journey",
+        "english": "route",
         "group": "City transport",
         "marked": false
     },
     {
         "greek": "έχει ανταπόκριση",
-        "english": "it has a connection / transfer",
+        "english": "it has a connection",
         "group": "City transport",
         "marked": false
     },
     {
         "greek": "το πρόστιμο",
-        "english": "fine / penalty",
+        "english": "fine (penalty)",
         "group": "City transport",
         "marked": false
     },
@@ -2851,7 +2851,7 @@
     },
     {
         "greek": "η μπλούζα",
-        "english": "blouse / top",
+        "english": "top (clothing)",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -2899,7 +2899,7 @@
     },
     {
         "greek": "το φούτερ",
-        "english": "hoodie / sweatshirt",
+        "english": "sweatshirt",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -2911,7 +2911,7 @@
     },
     {
         "greek": "το πουλόβερ",
-        "english": "pullover / sweater",
+        "english": "sweater",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -2923,7 +2923,7 @@
     },
     {
         "greek": "το σακάκι",
-        "english": "jacket / blazer",
+        "english": "blazer",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -2941,7 +2941,7 @@
     },
     {
         "greek": "το μπουφάν",
-        "english": "jacket / windbreaker",
+        "english": "jacket",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -3031,7 +3031,7 @@
     },
     {
         "greek": "γαλάζιος",
-        "english": "light blue / sky blue",
+        "english": "light blue",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -3085,7 +3085,7 @@
     },
     {
         "greek": "το εκρού",
-        "english": "ecru / off-white",
+        "english": "off-white",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -3139,13 +3139,13 @@
     },
     {
         "greek": "ζεσταίνομαι (ζεσταθώ)",
-        "english": "to feel warm / warm up",
+        "english": "to feel warm",
         "group": "Body & health",
         "marked": false
     },
     {
         "greek": "σηκώνομαι (σηκωθώ)",
-        "english": "to get up / stand up",
+        "english": "to get up",
         "group": "Daily life & school",
         "marked": false
     },
@@ -3163,7 +3163,7 @@
     },
     {
         "greek": "ο εαυτός",
-        "english": "self / oneself",
+        "english": "oneself",
         "group": "People & relationships",
         "marked": false
     },
@@ -3175,7 +3175,7 @@
     },
     {
         "greek": "η κακία",
-        "english": "malice / spite",
+        "english": "malice",
         "group": "Feelings & emotions",
         "marked": false
     },
@@ -3193,13 +3193,13 @@
     },
     {
         "greek": "πραγματικός",
-        "english": "real / true",
+        "english": "real",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "βγάζω (βγάλω)",
-        "english": "to take out / bring out",
+        "english": "to take out",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -3271,7 +3271,7 @@
     },
     {
         "greek": "τα δάχτυλα",
-        "english": "fingers / toes",
+        "english": "fingers",
         "group": "Body & health",
         "marked": false
     },
@@ -3289,7 +3289,7 @@
     },
     {
         "greek": "το πόδι",
-        "english": "leg / foot",
+        "english": "leg",
         "group": "Body & health",
         "marked": false
     },
@@ -3319,19 +3319,19 @@
     },
     {
         "greek": "το πέλμα",
-        "english": "sole / footprint",
+        "english": "sole (of the foot)",
         "group": "Body & health",
         "marked": false
     },
     {
         "greek": "κανονικός",
-        "english": "normal / regular (build)",
+        "english": "normal",
         "group": "Body & health",
         "marked": false
     },
     {
         "greek": "αδύνατος",
-        "english": "slim / weak",
+        "english": "skinny",
         "group": "Body & health",
         "marked": false
     },
@@ -3343,7 +3343,7 @@
     },
     {
         "greek": "χοντρός",
-        "english": "fat / chubby",
+        "english": "chubby",
         "group": "Body & health",
         "marked": false
     },
@@ -3541,7 +3541,7 @@
     },
     {
         "greek": "το νούμερο",
-        "english": "size (clothing/shoe)",
+        "english": "clothing size",
         "group": "Commerce & shopping",
         "marked": false
     },
@@ -3553,13 +3553,13 @@
     },
     {
         "greek": "το ταμείο",
-        "english": "checkout / register",
+        "english": "checkout",
         "group": "Commerce & shopping",
         "marked": false
     },
     {
         "greek": "οι προσφορές",
-        "english": "offers / promotions",
+        "english": "special offers",
         "group": "Commerce & shopping",
         "marked": false
     },
@@ -3613,7 +3613,7 @@
     },
     {
         "greek": "λυπάμαι (λυπηθώ)",
-        "english": "to be sorry / sad",
+        "english": "to be sorry",
         "group": "Feelings & emotions",
         "marked": false
     },
@@ -3697,7 +3697,7 @@
     },
     {
         "greek": "το γκισέ",
-        "english": "counter / desk",
+        "english": "counter",
         "group": "Travel & airport",
         "marked": false
     },
@@ -3733,19 +3733,19 @@
     },
     {
         "greek": "φωνάζω (φωνάξω)",
-        "english": "to shout / call out",
+        "english": "to shout",
         "group": "Social & communication",
         "marked": false
     },
     {
         "greek": "ταράζω (ταράξω)",
-        "english": "to disturb / agitate / upset",
+        "english": "to disturb",
         "group": "Feelings & emotions",
         "marked": false
     },
     {
         "greek": "ρίχνω μια ματιά",
-        "english": "to take a look / glance at",
+        "english": "to take a look",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -3757,13 +3757,13 @@
     },
     {
         "greek": "η πωλήτρια",
-        "english": "saleswoman / shop assistant (fem)",
+        "english": "saleswoman",
         "group": "Commerce & shopping",
         "marked": false
     },
     {
         "greek": "θέλει κόντεμα",
-        "english": "it needs shortening / hemming",
+        "english": "it needs shortening",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -3787,7 +3787,7 @@
     },
     {
         "greek": "η καρφίτσα",
-        "english": "pin / safety pin",
+        "english": "pin",
         "group": "Wardrobe & colors",
         "marked": false
     },
@@ -3799,13 +3799,13 @@
     },
     {
         "greek": "η περίπτωση",
-        "english": "case / instance / situation",
+        "english": "case",
         "group": "Connectors & logic",
         "marked": false
     },
     {
         "greek": "η φασαρία",
-        "english": "noise / commotion",
+        "english": "commotion",
         "group": "Social & communication",
         "marked": false
     },
@@ -3817,7 +3817,7 @@
     },
     {
         "greek": "η ξεκούραση",
-        "english": "rest / relaxation",
+        "english": "rest",
         "group": "Free time, film & arts",
         "marked": false
     },
@@ -3847,7 +3847,7 @@
     },
     {
         "greek": "η σοφίτα",
-        "english": "attic / loft",
+        "english": "attic",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -3859,25 +3859,25 @@
     },
     {
         "greek": "προχωράω (προχωρήσω)",
-        "english": "to move on / advance",
+        "english": "to move forward",
         "group": "City transport",
         "marked": true
     },
     {
         "greek": "προβάλλω (προβάλω)",
-        "english": "to project / display",
+        "english": "to project",
         "group": "Everyday verbs",
         "marked": true
     },
     {
         "greek": "προβάρω (προβάρω)",
-        "english": "to try on / rehearse",
+        "english": "to try on",
         "group": "Wardrobe & colors",
         "marked": true
     },
     {
         "greek": "απολαμβάνω (απολαύσω)",
-        "english": "to enjoy / savor",
+        "english": "to enjoy",
         "group": "Feelings & emotions",
         "marked": true
     },
@@ -3889,7 +3889,7 @@
     },
     {
         "greek": "κερνάω (κεράσω)",
-        "english": "to treat someone (buy drink/food)",
+        "english": "to treat (pay for someone's drink)",
         "group": "Social & communication",
         "marked": true
     },
@@ -3901,13 +3901,13 @@
     },
     {
         "greek": "κοινός",
-        "english": "common / public",
+        "english": "common",
         "group": "Adjectives & qualities",
         "marked": false
     },
     {
         "greek": "η ντουλάπα",
-        "english": "wardrobe / closet",
+        "english": "wardrobe",
         "group": "Wardrobe & colors",
         "marked": true
     },
@@ -3931,7 +3931,7 @@
     },
     {
         "greek": "το υπνοδωμάτιο",
-        "english": "bedroom",
+        "english": "bedroom (formal)",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -3949,7 +3949,7 @@
     },
     {
         "greek": "το καθιστικό",
-        "english": "sitting room / lounge",
+        "english": "sitting room",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -3973,7 +3973,7 @@
     },
     {
         "greek": "ο διάδρομος",
-        "english": "corridor / hallway",
+        "english": "corridor",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -3985,7 +3985,7 @@
     },
     {
         "greek": "η βεράντα",
-        "english": "veranda / terrace",
+        "english": "veranda",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -4027,7 +4027,7 @@
     },
     {
         "greek": "αυτόνομος",
-        "english": "autonomous / independent",
+        "english": "independent",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -4075,7 +4075,7 @@
     },
     {
         "greek": "η αποθήκη",
-        "english": "storage / pantry",
+        "english": "storeroom",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -4087,7 +4087,7 @@
     },
     {
         "greek": "η αυλή",
-        "english": "yard / courtyard",
+        "english": "yard",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -4117,25 +4117,25 @@
     },
     {
         "greek": "ψήνω (ψήσω)",
-        "english": "to bake / roast / grill",
+        "english": "to bake",
         "group": "Kitchen & cooking",
         "marked": true
     },
     {
         "greek": "λαδώνω (λαδώσω)",
-        "english": "to oil / grease",
+        "english": "to grease",
         "group": "Kitchen & cooking",
         "marked": true
     },
     {
         "greek": "λιώνω (λιώσω)",
-        "english": "to melt / mash",
+        "english": "to melt",
         "group": "Kitchen & cooking",
         "marked": false
     },
     {
         "greek": "ανακατεύω (ανακατέψω)",
-        "english": "to mix / stir",
+        "english": "to stir",
         "group": "Kitchen & cooking",
         "marked": false
     },
@@ -4153,13 +4153,13 @@
     },
     {
         "greek": "τρίβω (τρίψω)",
-        "english": "to grate / rub",
+        "english": "to grate",
         "group": "Kitchen & cooking",
         "marked": false
     },
     {
         "greek": "στείβω (στείψω)",
-        "english": "to squeeze / wring",
+        "english": "to squeeze",
         "group": "Kitchen & cooking",
         "marked": false
     },
@@ -4195,7 +4195,7 @@
     },
     {
         "greek": "παύω (πάψω)",
-        "english": "to stop / cease",
+        "english": "to cease",
         "group": "Time & frequency",
         "marked": false
     },
@@ -4303,13 +4303,13 @@
     },
     {
         "greek": "γνωρίζω (γνωρίσω)",
-        "english": "to meet / get to know",
+        "english": "to get to know",
         "group": "People & relationships",
         "marked": false
     },
     {
         "greek": "διαρκώ (διαρκέσω)",
-        "english": "to last / endure",
+        "english": "to last",
         "group": "Time & frequency",
         "marked": true
     },
@@ -4333,7 +4333,7 @@
     },
     {
         "greek": "ακούγομαι (ακουστώ)",
-        "english": "to be heard / to sound",
+        "english": "to sound",
         "group": "Social & communication",
         "marked": true
     },
@@ -4345,13 +4345,13 @@
     },
     {
         "greek": "η ενημέρωση",
-        "english": "update / briefing",
+        "english": "update",
         "group": "Social & communication",
         "marked": true
     },
     {
         "greek": "παραμένω (παραμείνω)",
-        "english": "to remain / stay",
+        "english": "to remain",
         "group": "Time & frequency",
         "marked": true
     },
@@ -4387,7 +4387,7 @@
     },
     {
         "greek": "πρώην",
-        "english": "former / ex-",
+        "english": "former",
         "group": "Adjectives & qualities",
         "marked": true
     },
@@ -4405,7 +4405,7 @@
     },
     {
         "greek": "η λογική",
-        "english": "logic / reason",
+        "english": "logic",
         "group": "Connectors & logic",
         "marked": false
     },
@@ -4429,7 +4429,7 @@
     },
     {
         "greek": "η αγωνία",
-        "english": "suspense / anxiety",
+        "english": "anxiety",
         "group": "Feelings & emotions",
         "marked": false
     },
@@ -4453,13 +4453,13 @@
     },
     {
         "greek": "το ημερολόγιο",
-        "english": "diary / calendar",
+        "english": "diary",
         "group": "Time & frequency",
         "marked": false
     },
     {
         "greek": "νεαρός",
-        "english": "young / young man",
+        "english": "young man",
         "group": "Adjectives & qualities",
         "marked": true
     },
@@ -4471,7 +4471,7 @@
     },
     {
         "greek": "προτείνω (προτείνω)",
-        "english": "to suggest / propose",
+        "english": "to suggest",
         "group": "Social & communication",
         "marked": true
     },
@@ -4597,13 +4597,13 @@
     },
     {
         "greek": "φταίω (φταίξω)",
-        "english": "to be to blame / at fault",
+        "english": "to be to blame",
         "group": "Feelings & emotions",
         "marked": true
     },
     {
         "greek": "ανύπαντρος",
-        "english": "single / unmarried",
+        "english": "unmarried",
         "group": "People & relationships",
         "marked": false
     },
@@ -4639,13 +4639,13 @@
     },
     {
         "greek": "περασμένος",
-        "english": "last / past",
+        "english": "last (previous)",
         "group": "Time & frequency",
         "marked": true
     },
     {
         "greek": "προσέχω (προσέξω)",
-        "english": "to pay attention / be careful",
+        "english": "to be careful",
         "group": "Feelings & emotions",
         "marked": true
     },
@@ -4675,7 +4675,7 @@
     },
     {
         "greek": "βάφω (βάψω)",
-        "english": "to paint / dye",
+        "english": "to paint",
         "group": "Home, buildings & rooms",
         "marked": true
     },
@@ -4693,7 +4693,7 @@
     },
     {
         "greek": "χαζεύω (χαζέψω)",
-        "english": "to wander around / browse",
+        "english": "to idle around",
         "group": "Free time, film & arts",
         "marked": true
     },
@@ -4741,13 +4741,13 @@
     },
     {
         "greek": "το ρετιρέ",
-        "english": "top-floor apartment / penthouse",
+        "english": "penthouse",
         "group": "Home, buildings & rooms",
         "marked": false
     },
     {
         "greek": "η κρεβατοκάμαρα",
-        "english": "bedroom",
+        "english": "bedroom (everyday)",
         "group": "Home, buildings & rooms",
         "marked": false
     },
@@ -4801,7 +4801,7 @@
     },
     {
         "greek": "το έργο",
-        "english": "film / play (a work)",
+        "english": "a work (film, play)",
         "group": "Free time, film & arts",
         "marked": false
     },
@@ -4885,7 +4885,7 @@
     },
     {
         "greek": "παθαίνω (πάθω)",
-        "english": "to suffer / undergo",
+        "english": "to suffer",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -5005,7 +5005,7 @@
     },
     {
         "greek": "προκαλώ (προκαλέσω)",
-        "english": "to cause / provoke",
+        "english": "to cause",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -5059,7 +5059,7 @@
     },
     {
         "greek": "χαλάω (χαλάσω)",
-        "english": "to spoil / break",
+        "english": "to spoil",
         "group": "Everyday verbs",
         "marked": false
     },
@@ -5425,7 +5425,7 @@
     },
     {
         "greek": "καλύτερος",
-        "english": "better",
+        "english": "better (adjective)",
         "group": "Comparing things",
         "marked": false
     },
@@ -5437,13 +5437,13 @@
     },
     {
         "greek": "μεγαλύτερος",
-        "english": "bigger / older",
+        "english": "bigger",
         "group": "Comparing things",
         "marked": false
     },
     {
         "greek": "μικρότερος",
-        "english": "smaller / younger",
+        "english": "smaller",
         "group": "Comparing things",
         "marked": false
     },
@@ -5929,7 +5929,7 @@
     },
     {
         "greek": "κιόλας",
-        "english": "as well",
+        "english": "already",
         "group": "Connectors & logic",
         "marked": false
     },

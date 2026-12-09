@@ -43,3 +43,14 @@ Deno.test("verb entries name their aorist subjunctive", () => {
     const noDep = verbs.filter(w => !/\(.+\)$/.test(w.greek)).map(w => w.greek);
     assertEquals(noDep, [], "verbs without a (…) form: " + noDep.join(", "));
 });
+
+Deno.test("every English meaning is one meaning, and no two words share it", () => {
+    const words = JSON.parse(Deno.readTextFileSync(new URL("../words.json", import.meta.url)));
+    const seen = new Map();
+    for (const w of words) {
+        assert(!w.english.includes("/"), `${w.greek}: "${w.english}" — pick one meaning, no "/"`);
+        const key = w.english.trim().toLowerCase();
+        assert(!seen.has(key), `"${w.english}" is the meaning of both ${seen.get(key)} and ${w.greek}`);
+        seen.set(key, w.greek);
+    }
+});
